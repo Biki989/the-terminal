@@ -50,17 +50,17 @@ const AMENITY_BLOCKS = [
 
 export default function AmenitiesPage() {
   return (
-    <div className="bg-[#F2E8D8] text-[#211D1A]">
-      <section className="bg-[#761E1A] py-14 text-[#F2E8D8] sm:py-20">
+    <div className="bg-[#F2EDF9] text-[#140A1C]">
+      <section className="bg-[#170D20] py-14 text-[#EEF2F8] sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#E6AB3C]">
+          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#F2A72C]">
             Concourse Comfort · Conceptual Specification
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
             Designed for every{" "}
-            <span className="font-serif italic font-normal text-[#E6AB3C]">pause and gathering.</span>
+            <span className="font-serif italic font-normal text-[#F2A72C]">pause and gathering.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#F2E8D8]/82 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#EEF2F8]/82 sm:text-base">
             Every amenity inside THE TERMINAL is mapped to the shared architectural floorplan—balancing continuous 24×7 circulation with calm, generous dining islands.
           </p>
         </div>
@@ -71,13 +71,13 @@ export default function AmenitiesPage() {
           {AMENITY_BLOCKS.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="border border-[#211D1A]/15 bg-[#EFE3D0] p-6">
-                <div className="flex items-center justify-between text-[#761E1A]">
+              <div key={item.title} className="border border-[#140A1C]/15 bg-[#E6DEF5] p-6">
+                <div className="flex items-center justify-between text-[#532B78]">
                   <span className="font-mono text-[11px] uppercase tracking-widest">{item.badge}</span>
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h2 className="mt-3 text-xl font-bold">{item.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#4E423B]">{item.detail}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#3D2B4F]">{item.detail}</p>
               </div>
             );
           })}
@@ -85,26 +85,26 @@ export default function AmenitiesPage() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#761E1A]">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#532B78]">
               Spatial Integration
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
               Clear sightlines from portal to promenade.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4E423B]">
+            <p className="mt-3 text-sm leading-relaxed text-[#3D2B4F]">
               All 250 seating places sit inside the sunlit Central Dining Atrium while the 4.2m Central Concourse and 2.8m East/West Arcades remain completely clear for effortless movement.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/explore?mode=cutaway"
-                className="inline-flex min-h-[44px] items-center gap-2 bg-[#761E1A] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F2E8D8]"
+                className="inline-flex min-h-[44px] items-center gap-2 bg-[#170D20] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#EEF2F8]"
               >
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 Inspect in 3D Cutaway
               </Link>
               <Link
                 href="/visit"
-                className="inline-flex min-h-[44px] items-center border border-[#761E1A] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#761E1A]"
+                className="inline-flex min-h-[44px] items-center border border-[#532B78] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#532B78]"
               >
                 Visitor Info & Hours
               </Link>

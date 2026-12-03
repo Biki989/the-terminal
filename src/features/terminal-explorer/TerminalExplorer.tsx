@@ -31,9 +31,9 @@ const ExplorerCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full items-center justify-center bg-[#211D1A]">
+      <div className="flex h-full items-center justify-center bg-[#140A1C]">
         <img
-          src="/media/architecture/pavilion-cutaway.png"
+          src="/media/architecture/terminal-aubergine-atrium.jpg"
           alt="Loading 3D Explorer"
           className="h-full w-full object-cover opacity-70"
         />
@@ -138,12 +138,12 @@ export function TerminalExplorer() {
   };
 
   return (
-    <div ref={containerRef} className="min-h-[calc(100dvh-4rem)] bg-[#211D1A] text-[#F2E8D8]">
+    <div ref={containerRef} className="min-h-[calc(100dvh-4rem)] bg-[#140A1C] text-[#EEF2F8]">
       {/* Explorer Toolbar */}
-      <div className="border-b border-[#E6AB3C]/25 bg-[#40100F] px-4 py-3 sm:px-6">
+      <div className="border-b border-[#F2A72C]/25 bg-[#21132D] px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E6AB3C]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F2A72C]">
               Interactive Architectural Explorer · Conceptual Layout
             </p>
             <h1 className="text-lg font-bold tracking-tight sm:text-xl">
@@ -153,13 +153,13 @@ export function TerminalExplorer() {
 
           <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto pb-0.5 lg:w-auto lg:flex-wrap lg:overflow-visible lg:pb-0">
             {/* 2D / 3D Switch */}
-            <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#E6AB3C]/40 bg-[#211D1A]">
+            <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#F2A72C]/40 bg-[#140A1C]">
               <button
                 type="button"
                 onClick={() => setRenderMode("3d")}
                 aria-pressed={renderMode === "3d"}
                 className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase transition ${
-                  renderMode === "3d" ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]"
+                  renderMode === "3d" ? "bg-[#F2A72C] font-bold text-[#140A1C]" : "text-[#EEF2F8]"
                 }`}
               >
                 <Box className="h-3.5 w-3.5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function TerminalExplorer() {
                 onClick={() => setRenderMode("2d")}
                 aria-pressed={renderMode === "2d"}
                 className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase transition ${
-                  renderMode === "2d" ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]"
+                  renderMode === "2d" ? "bg-[#F2A72C] font-bold text-[#140A1C]" : "text-[#EEF2F8]"
                 }`}
               >
                 <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function TerminalExplorer() {
 
             {/* Architectural View Modes */}
             {renderMode === "3d" && (
-              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#F2E8D8]/20 bg-[#211D1A]">
+              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#EEF2F8]/20 bg-[#140A1C]">
                 {(
                   [
                     { id: "exterior", label: "Exterior", icon: Box },
@@ -198,7 +198,7 @@ export function TerminalExplorer() {
                       onClick={() => setExplorerViewMode(mode.id)}
                       aria-pressed={active}
                       className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 font-mono text-[11px] uppercase transition ${
-                        active ? "bg-[#761E1A] text-[#E6AB3C]" : "text-[#F2E8D8]/80 hover:text-[#E6AB3C]"
+                        active ? "bg-[#170D20] text-[#F2A72C]" : "text-[#EEF2F8]/80 hover:text-[#F2A72C]"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -211,7 +211,7 @@ export function TerminalExplorer() {
 
             {/* Lighting Presets */}
             {renderMode === "3d" && (
-              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#F2E8D8]/20 bg-[#211D1A]" aria-label="Lighting Atmosphere">
+              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#EEF2F8]/20 bg-[#140A1C]" aria-label="Lighting Atmosphere">
                 {(
                   [
                     { id: "day", label: "Day", icon: Sun },
@@ -228,7 +228,7 @@ export function TerminalExplorer() {
                       aria-label={`${lp.label} lighting`}
                       aria-pressed={lightingPreset === lp.id}
                       className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1 px-2.5 font-mono text-[11px] uppercase transition ${
-                        lightingPreset === lp.id ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]/75"
+                        lightingPreset === lp.id ? "bg-[#F2A72C] font-bold text-[#140A1C]" : "text-[#EEF2F8]/75"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function TerminalExplorer() {
                 setExplorerViewMode("exterior");
                 setCameraResetToken((t) => t + 1);
               }}
-              className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#F2E8D8]/25 px-3 font-mono text-xs uppercase transition hover:border-[#E6AB3C]"
+              className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#EEF2F8]/25 px-3 font-mono text-xs uppercase transition hover:border-[#F2A72C]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Camera
@@ -256,7 +256,7 @@ export function TerminalExplorer() {
               type="button"
               onClick={toggleFullscreen}
               aria-label="Toggle fullscreen explorer"
-              className="hidden min-h-[38px] shrink-0 cursor-pointer items-center rounded-xl border border-[#F2E8D8]/25 px-2.5 text-[#F2E8D8] transition hover:border-[#E6AB3C] sm:inline-flex"
+              className="hidden min-h-[38px] shrink-0 cursor-pointer items-center rounded-xl border border-[#EEF2F8]/25 px-2.5 text-[#EEF2F8] transition hover:border-[#F2A72C] sm:inline-flex"
             >
               <Maximize2 className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -267,7 +267,7 @@ export function TerminalExplorer() {
       {/* Main Split Workspace: Viewport + Sidebar / Bottom Sheet */}
       <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
         {/* Left/Top Viewport */}
-        <div className="relative h-[46dvh] min-h-[310px] border-b border-[#F2E8D8]/15 lg:col-span-8 lg:h-[calc(100dvh-9.5rem)] lg:border-b-0 lg:border-r">
+        <div className="relative h-[46dvh] min-h-[310px] border-b border-[#EEF2F8]/15 lg:col-span-8 lg:h-[calc(100dvh-9.5rem)] lg:border-b-0 lg:border-r">
           {renderMode === "3d" ? (
             <ExplorerCanvas
               viewMode={explorerViewMode}
@@ -295,34 +295,34 @@ export function TerminalExplorer() {
 
           {/* Selected Unit Floating Card (Desktop & Mobile overlay) */}
           {(selectedOutlet || selectedVacant) && (
-            <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl border border-[#E6AB3C]/55 bg-[#211D1A]/95 p-4 shadow-2xl backdrop-blur-md sm:left-4 sm:right-auto sm:w-96">
+            <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl border border-[#F2A72C]/55 bg-[#140A1C]/95 p-4 shadow-2xl backdrop-blur-md sm:left-4 sm:right-auto sm:w-96">
               {selectedOutlet ? (
                 <>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E6AB3C]">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#F2A72C]">
                         UNIT {selectedOutlet.unitId} · {selectedOutlet.cuisine}
                       </span>
-                      <h2 className="mt-0.5 text-lg font-bold text-[#F2E8D8]">{selectedOutlet.name}</h2>
+                      <h2 className="mt-0.5 text-lg font-bold text-[#EEF2F8]">{selectedOutlet.name}</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedUnitId(null)}
-                      className="cursor-pointer font-mono text-xs text-[#F2E8D8]/70 hover:text-[#E6AB3C]"
+                      className="cursor-pointer font-mono text-xs text-[#EEF2F8]/70 hover:text-[#F2A72C]"
                     >
                       Close ✕
                     </button>
                   </div>
-                  <p className="mt-1.5 text-xs text-[#F2E8D8]/80">{selectedOutlet.description}</p>
+                  <p className="mt-1.5 text-xs text-[#EEF2F8]/80">{selectedOutlet.description}</p>
                   {activeRoute?.found && (
-                    <div className="mt-3 border-t border-[#F2E8D8]/12 pt-2 font-mono text-[11px] text-[#E6AB3C]">
+                    <div className="mt-3 border-t border-[#EEF2F8]/12 pt-2 font-mono text-[11px] text-[#F2A72C]">
                       Walkable path: {activeRoute.distanceMetres} m (~{activeRoute.estimatedMinutes} min)
                     </div>
                   )}
                   <div className="mt-3 flex items-center gap-2">
                     <Link
                       href={`/outlets/${selectedOutlet.slug}`}
-                      className="inline-flex min-h-[38px] items-center bg-[#E6AB3C] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[#211D1A]"
+                      className="inline-flex min-h-[38px] items-center bg-[#F2A72C] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[#140A1C]"
                     >
                       Open Outlet Page →
                     </Link>
@@ -332,26 +332,26 @@ export function TerminalExplorer() {
                 <>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#E6AB3C]">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#F2A72C]">
                         {selectedVacant.unitId} · COMMERCIAL LEASING
                       </span>
-                      <h2 className="mt-0.5 text-lg font-bold text-[#F2E8D8]">{selectedVacant.title}</h2>
+                      <h2 className="mt-0.5 text-lg font-bold text-[#EEF2F8]">{selectedVacant.title}</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedUnitId(null)}
-                      className="cursor-pointer font-mono text-xs text-[#F2E8D8]/70 hover:text-[#E6AB3C]"
+                      className="cursor-pointer font-mono text-xs text-[#EEF2F8]/70 hover:text-[#F2A72C]"
                     >
                       Close ✕
                     </button>
                   </div>
-                  <p className="mt-1.5 text-xs text-[#F2E8D8]/80">
+                  <p className="mt-1.5 text-xs text-[#EEF2F8]/80">
                     {selectedVacant.areaSqM} m² ({selectedVacant.areaSqFt} sq ft) · {selectedVacant.recommendedUse}
                   </p>
                   <div className="mt-3">
                     <Link
                       href={`/leasing?unit=${selectedVacant.unitId}`}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#E6AB3C] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[#211D1A]"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#F2A72C] px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-[#140A1C]"
                     >
                       <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Enquire About {selectedVacant.unitId}
@@ -364,11 +364,11 @@ export function TerminalExplorer() {
         </div>
 
         {/* Right Side Control Panel: Search, Filters, Routing & Unit List */}
-        <aside className="flex flex-col bg-[#1B1614] lg:col-span-4 lg:h-[calc(100dvh-9.5rem)]">
-          <div className="space-y-3 border-b border-[#F2E8D8]/12 p-4">
+        <aside className="flex flex-col bg-[#140A1C] lg:col-span-4 lg:h-[calc(100dvh-9.5rem)]">
+          <div className="space-y-3 border-b border-[#EEF2F8]/12 p-4">
             {/* Search */}
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#E6AB3C]" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F2A72C]" aria-hidden="true" />
               <label htmlFor="explorer-search" className="sr-only">
                 Find outlet or vacant unit
               </label>
@@ -378,7 +378,7 @@ export function TerminalExplorer() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search unit or brand (e.g., Subway, V02)..."
-                className="min-h-[42px] w-full border border-[#F2E8D8]/20 bg-[#211D1A] pl-9 pr-3 font-mono text-xs text-[#F2E8D8] placeholder:text-[#F2E8D8]/45 focus:border-[#E6AB3C] focus:outline-none"
+                className="min-h-[42px] w-full border border-[#EEF2F8]/20 bg-[#140A1C] pl-9 pr-3 font-mono text-xs text-[#EEF2F8] placeholder:text-[#EEF2F8]/45 focus:border-[#F2A72C] focus:outline-none"
               />
             </div>
 
@@ -392,7 +392,7 @@ export function TerminalExplorer() {
                   id="explorer-filter"
                   value={cuisineFilter}
                   onChange={(e) => setCuisineFilter(e.target.value as "All" | "Vacant" | CuisineCategory)}
-                  className="min-h-[40px] w-full cursor-pointer border border-[#F2E8D8]/20 bg-[#211D1A] px-2.5 font-mono text-xs text-[#F2E8D8]"
+                  className="min-h-[40px] w-full cursor-pointer border border-[#EEF2F8]/20 bg-[#140A1C] px-2.5 font-mono text-xs text-[#EEF2F8]"
                 >
                   <option value="All">All Units (45)</option>
                   <option value="Vacant">Vacant Leasing (5)</option>
@@ -410,8 +410,8 @@ export function TerminalExplorer() {
                 aria-pressed={showFacilities}
                 className={`min-h-[40px] cursor-pointer border px-2.5 font-mono text-[11px] uppercase ${
                   showFacilities
-                    ? "border-[#E6AB3C] bg-[#40100F] text-[#E6AB3C]"
-                    : "border-[#F2E8D8]/20 text-[#F2E8D8]/75"
+                    ? "border-[#F2A72C] bg-[#21132D] text-[#F2A72C]"
+                    : "border-[#EEF2F8]/20 text-[#EEF2F8]/75"
                 }`}
               >
                 {showFacilities ? "Facilities: On" : "Facilities: Off"}
@@ -419,9 +419,9 @@ export function TerminalExplorer() {
             </div>
 
             {/* Walking Directions Start Point */}
-            <div className="border border-[#F2E8D8]/12 bg-[#211D1A] p-3">
+            <div className="border border-[#EEF2F8]/12 bg-[#140A1C] p-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#E6AB3C]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#F2A72C]">
                   <Navigation className="h-3 w-3" aria-hidden="true" />
                   Corridor Wayfinding Start
                 </span>
@@ -430,7 +430,7 @@ export function TerminalExplorer() {
                   onClick={() => setAccessibleRouteOnly(!accessibleRouteOnly)}
                   aria-pressed={accessibleRouteOnly}
                   className={`inline-flex cursor-pointer items-center gap-1 px-2 py-0.5 font-mono text-[10px] ${
-                    accessibleRouteOnly ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "border border-[#F2E8D8]/25 text-[#F2E8D8]/75"
+                    accessibleRouteOnly ? "bg-[#F2A72C] font-bold text-[#140A1C]" : "border border-[#EEF2F8]/25 text-[#EEF2F8]/75"
                   }`}
                 >
                   <Accessibility className="h-3 w-3" aria-hidden="true" />
@@ -445,7 +445,7 @@ export function TerminalExplorer() {
                 value={accessibleRouteOnly ? "n_ent_west" : activeRouteStart}
                 disabled={accessibleRouteOnly}
                 onChange={(e) => setActiveRouteStart(e.target.value)}
-                className="mt-2 min-h-[38px] w-full cursor-pointer border border-[#F2E8D8]/20 bg-[#171412] px-2.5 font-mono text-xs text-[#F2E8D8] disabled:opacity-60"
+                className="mt-2 min-h-[38px] w-full cursor-pointer border border-[#EEF2F8]/20 bg-[#1C1028] px-2.5 font-mono text-xs text-[#EEF2F8] disabled:opacity-60"
               >
                 {arch.entrances.map((ent) => (
                   <option key={ent.id} value={ent.nodeId}>
@@ -455,7 +455,7 @@ export function TerminalExplorer() {
               </select>
 
               {activeRoute?.found && (
-                <ol className="mt-2.5 space-y-1 border-t border-[#F2E8D8]/10 pt-2 font-mono text-[10px] text-[#F2E8D8]/80">
+                <ol className="mt-2.5 space-y-1 border-t border-[#EEF2F8]/10 pt-2 font-mono text-[10px] text-[#EEF2F8]/80">
                   {activeRoute.directions.map((step, i) => (
                     <li key={i}>
                       {i + 1}. {step}
@@ -468,7 +468,7 @@ export function TerminalExplorer() {
 
           {/* Scrollable Accessible DOM Directory */}
           <div className="flex-1 overflow-y-auto p-3">
-            <p className="px-1 pb-2 font-mono text-[10px] uppercase tracking-widest text-[#F2E8D8]/60">
+            <p className="px-1 pb-2 font-mono text-[10px] uppercase tracking-widest text-[#EEF2F8]/60">
               {combinedUnits.length} Matching Spaces (Click to Focus)
             </p>
             <div className="space-y-1.5">
@@ -486,21 +486,21 @@ export function TerminalExplorer() {
                     }}
                     className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2.5 text-left transition ${
                       active
-                        ? "border-[#E6AB3C] bg-[#761E1A]"
-                        : "border-[#F2E8D8]/12 bg-[#211D1A] hover:border-[#E6AB3C]/50"
+                        ? "border-[#F2A72C] bg-[#170D20]"
+                        : "border-[#EEF2F8]/12 bg-[#140A1C] hover:border-[#F2A72C]/50"
                     }`}
                   >
                     <div className="min-w-0 pr-2">
-                      <p className="truncate text-sm font-semibold text-[#F2E8D8]">{u.title}</p>
-                      <p className="truncate font-mono text-[10px] text-[#F2E8D8]/70">
+                      <p className="truncate text-sm font-semibold text-[#EEF2F8]">{u.title}</p>
+                      <p className="truncate font-mono text-[10px] text-[#EEF2F8]/70">
                         {u.subtitle} · {u.zone}
                       </p>
                     </div>
                     <span
                       className={`shrink-0 px-2 py-0.5 font-mono text-[11px] font-bold ${
                         u.kind === "vacant"
-                          ? "border border-[#E6AB3C] text-[#E6AB3C]"
-                          : "bg-[#40100F] text-[#E6AB3C]"
+                          ? "border border-[#F2A72C] text-[#F2A72C]"
+                          : "bg-[#21132D] text-[#F2A72C]"
                       }`}
                     >
                       {u.unitId}

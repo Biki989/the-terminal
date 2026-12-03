@@ -12,7 +12,7 @@ export default function ExplorePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[70dvh] items-center justify-center bg-[#211D1A] font-mono text-sm text-[#E6AB3C]">
+        <div className="flex min-h-[70dvh] items-center justify-center bg-[#140A1C] font-mono text-sm text-[#F2A72C]">
           Initializing THE TERMINAL 3D Explorer...
         </div>
       }

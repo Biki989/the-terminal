@@ -12,7 +12,7 @@ export default function OutletsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[60dvh] items-center justify-center bg-[#F2E8D8] font-mono text-sm text-[#761E1A]">
+        <div className="flex min-h-[60dvh] items-center justify-center bg-[#F2EDF9] font-mono text-sm text-[#532B78]">
           Loading 40 concourse kitchens...
         </div>
       }

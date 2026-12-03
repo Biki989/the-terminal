@@ -18,6 +18,12 @@
     "dimensions": "1280x720"
   },
   {
+    "path": "/media/architecture/terminal-aubergine-atrium.jpg",
+    "sizeBytes": 250227,
+    "type": "image",
+    "dimensions": "1376x768"
+  },
+  {
     "path": "/media/architecture/vacant-unit-showcase.png",
     "sizeBytes": 1033148,
     "type": "image",
@@ -55,9 +61,9 @@
   },
   {
     "path": "/media/food/artisan-pizza.png",
-    "sizeBytes": 1217835,
+    "sizeBytes": 1612192,
     "type": "image",
-    "dimensions": "1200x900"
+    "dimensions": "1200x896"
   },
   {
     "path": "/media/food/assam-chai.png",
@@ -116,6 +122,12 @@
   {
     "path": "/media/lifestyle/night-dining-atrium.png",
     "sizeBytes": 2051932,
+    "type": "image",
+    "dimensions": "1376x768"
+  },
+  {
+    "path": "/media/lifestyle/terminal-night-lounge.jpg",
+    "sizeBytes": 188837,
     "type": "image",
     "dimensions": "1376x768"
   },
