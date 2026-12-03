@@ -1,0 +1,2796 @@
+{
+  "meta": {
+    "complexBounds": {
+      "minX": -12.0,
+      "maxX": 12.0,
+      "minZ": -30.5,
+      "maxZ": 6.5
+    },
+    "totalUnits": 45,
+    "outletCount": 40,
+    "vacantCount": 5,
+    "totalSeats": 250,
+    "isConceptual": true
+  },
+  "corridors": [
+    {
+      "name": "Central Grand Concourse",
+      "x": 0.0,
+      "zStart": 6.5,
+      "zEnd": -27.8,
+      "width": 4.2
+    },
+    {
+      "name": "West Arcade",
+      "x": -6.5,
+      "zStart": 5.0,
+      "zEnd": -28.0,
+      "width": 2.8
+    },
+    {
+      "name": "East Arcade",
+      "x": 6.5,
+      "zStart": 5.0,
+      "zEnd": -28.0,
+      "width": 2.8
+    },
+    {
+      "name": "Foyer Cross-Walk",
+      "z": 3.5,
+      "xStart": -8.8,
+      "xEnd": 8.8,
+      "width": 2.2
+    },
+    {
+      "name": "Pavilion Bridge",
+      "z": -4.5,
+      "xStart": -8.8,
+      "xEnd": 8.8,
+      "width": 2.2
+    },
+    {
+      "name": "Atrium South Promenade",
+      "z": -13.0,
+      "xStart": -8.8,
+      "xEnd": 8.8,
+      "width": 2.4
+    },
+    {
+      "name": "Atrium North Promenade",
+      "z": -21.5,
+      "xStart": -8.8,
+      "xEnd": 8.8,
+      "width": 2.4
+    },
+    {
+      "name": "North Culinary Lane",
+      "z": -27.4,
+      "xStart": -8.8,
+      "xEnd": 8.8,
+      "width": 2.2
+    }
+  ],
+  "units": [
+    {
+      "unitId": "A01",
+      "objectName": "Outlet_A01",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        4.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A01",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        7.4
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        4.6
+      ]
+    },
+    {
+      "unitId": "A02",
+      "objectName": "Outlet_A02",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -1.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A02",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        1.8
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -1.0
+      ]
+    },
+    {
+      "unitId": "A03",
+      "objectName": "Outlet_A03",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -3.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A03",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -0.8
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -3.6
+      ]
+    },
+    {
+      "unitId": "A04",
+      "objectName": "Outlet_A04",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -6.2
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A04",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -3.4
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -6.2
+      ]
+    },
+    {
+      "unitId": "A05",
+      "objectName": "Outlet_A05",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -8.8
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A05",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -6.0
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -8.8
+      ]
+    },
+    {
+      "unitId": "A06",
+      "objectName": "Outlet_A06",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -11.4
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A06",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -8.6
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -11.4
+      ]
+    },
+    {
+      "unitId": "A07",
+      "objectName": "Outlet_A07",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -14.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A07",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -11.2
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -14.0
+      ]
+    },
+    {
+      "unitId": "A08",
+      "objectName": "Outlet_A08",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -16.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A08",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -13.8
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -16.6
+      ]
+    },
+    {
+      "unitId": "A09",
+      "objectName": "Outlet_A09",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -19.2
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A09",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -16.4
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -19.2
+      ]
+    },
+    {
+      "unitId": "A10",
+      "objectName": "Outlet_A10",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -21.8
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A10",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -19.0
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -21.8
+      ]
+    },
+    {
+      "unitId": "V01",
+      "objectName": "Vacant_V01",
+      "kind": "vacant",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -24.4
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_V01",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -21.6
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -24.4
+      ]
+    },
+    {
+      "unitId": "A11",
+      "objectName": "Outlet_A11",
+      "kind": "outlet",
+      "zone": "West Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        -10.2,
+        1.05,
+        -27.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A11",
+      "cameraPosition": [
+        -6.0,
+        4.8,
+        -24.2
+      ],
+      "cameraTarget": [
+        -10.2,
+        2.3,
+        -27.0
+      ]
+    },
+    {
+      "unitId": "A12",
+      "objectName": "Outlet_A12",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        4.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A12",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        7.4
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        4.6
+      ]
+    },
+    {
+      "unitId": "A13",
+      "objectName": "Outlet_A13",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -1.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A13",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        1.8
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -1.0
+      ]
+    },
+    {
+      "unitId": "A14",
+      "objectName": "Outlet_A14",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -3.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A14",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -0.8
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -3.6
+      ]
+    },
+    {
+      "unitId": "A15",
+      "objectName": "Outlet_A15",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -6.2
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A15",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -3.4
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -6.2
+      ]
+    },
+    {
+      "unitId": "A16",
+      "objectName": "Outlet_A16",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -8.8
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A16",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -6.0
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -8.8
+      ]
+    },
+    {
+      "unitId": "A17",
+      "objectName": "Outlet_A17",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -11.4
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A17",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -8.6
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -11.4
+      ]
+    },
+    {
+      "unitId": "A18",
+      "objectName": "Outlet_A18",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -14.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A18",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -11.2
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -14.0
+      ]
+    },
+    {
+      "unitId": "A19",
+      "objectName": "Outlet_A19",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -16.6
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A19",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -13.8
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -16.6
+      ]
+    },
+    {
+      "unitId": "A20",
+      "objectName": "Outlet_A20",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -19.2
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A20",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -16.4
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -19.2
+      ]
+    },
+    {
+      "unitId": "A21",
+      "objectName": "Outlet_A21",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -21.8
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A21",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -19.0
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -21.8
+      ]
+    },
+    {
+      "unitId": "V02",
+      "objectName": "Vacant_V02",
+      "kind": "vacant",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -24.4
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_V02",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -21.6
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -24.4
+      ]
+    },
+    {
+      "unitId": "A22",
+      "objectName": "Outlet_A22",
+      "kind": "outlet",
+      "zone": "East Arcade",
+      "floor": "Ground Concourse",
+      "position": [
+        10.2,
+        1.05,
+        -27.0
+      ],
+      "size": [
+        2.0,
+        2.9,
+        2.2
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A22",
+      "cameraPosition": [
+        6.0,
+        4.8,
+        -24.2
+      ],
+      "cameraTarget": [
+        10.2,
+        2.3,
+        -27.0
+      ]
+    },
+    {
+      "unitId": "A23",
+      "objectName": "Outlet_A23",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        0.5
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A23",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        3.3
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        0.5
+      ]
+    },
+    {
+      "unitId": "A24",
+      "objectName": "Outlet_A24",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -2.1
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A24",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        0.7
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -2.1
+      ]
+    },
+    {
+      "unitId": "A25",
+      "objectName": "Outlet_A25",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -7.2
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A25",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -4.4
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -7.2
+      ]
+    },
+    {
+      "unitId": "A26",
+      "objectName": "Outlet_A26",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -9.8
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A26",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -7.0
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -9.8
+      ]
+    },
+    {
+      "unitId": "A27",
+      "objectName": "Outlet_A27",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -16.0
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A27",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -13.2
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -16.0
+      ]
+    },
+    {
+      "unitId": "A28",
+      "objectName": "Outlet_A28",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -18.6
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A28",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -15.8
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -18.6
+      ]
+    },
+    {
+      "unitId": "V03",
+      "objectName": "Vacant_V03",
+      "kind": "vacant",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -24.0
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_V03",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -21.2
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -24.0
+      ]
+    },
+    {
+      "unitId": "A29",
+      "objectName": "Outlet_A29",
+      "kind": "outlet",
+      "zone": "Central Concourse West",
+      "floor": "Ground Concourse",
+      "position": [
+        -3.7,
+        1.05,
+        -26.4
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "east",
+      "nodeId": "n_unit_A29",
+      "cameraPosition": [
+        0.5,
+        4.8,
+        -23.6
+      ],
+      "cameraTarget": [
+        -3.7,
+        2.3,
+        -26.4
+      ]
+    },
+    {
+      "unitId": "A30",
+      "objectName": "Outlet_A30",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        0.5
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A30",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        3.3
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        0.5
+      ]
+    },
+    {
+      "unitId": "A31",
+      "objectName": "Outlet_A31",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -2.1
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A31",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        0.7
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -2.1
+      ]
+    },
+    {
+      "unitId": "A32",
+      "objectName": "Outlet_A32",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -7.2
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A32",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -4.4
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -7.2
+      ]
+    },
+    {
+      "unitId": "A33",
+      "objectName": "Outlet_A33",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -9.8
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A33",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -7.0
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -9.8
+      ]
+    },
+    {
+      "unitId": "A34",
+      "objectName": "Outlet_A34",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -16.0
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A34",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -13.2
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -16.0
+      ]
+    },
+    {
+      "unitId": "A35",
+      "objectName": "Outlet_A35",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -18.6
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A35",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -15.8
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -18.6
+      ]
+    },
+    {
+      "unitId": "V04",
+      "objectName": "Vacant_V04",
+      "kind": "vacant",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -24.0
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_V04",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -21.2
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -24.0
+      ]
+    },
+    {
+      "unitId": "A36",
+      "objectName": "Outlet_A36",
+      "kind": "outlet",
+      "zone": "Central Concourse East",
+      "floor": "Ground Concourse",
+      "position": [
+        3.7,
+        1.05,
+        -26.4
+      ],
+      "size": [
+        2.1,
+        2.9,
+        2.1
+      ],
+      "facing": "west",
+      "nodeId": "n_unit_A36",
+      "cameraPosition": [
+        -0.5,
+        4.8,
+        -23.6
+      ],
+      "cameraTarget": [
+        3.7,
+        2.3,
+        -26.4
+      ]
+    },
+    {
+      "unitId": "A37",
+      "objectName": "Outlet_A37",
+      "kind": "outlet",
+      "zone": "North Culinary Anchor",
+      "floor": "Ground Concourse",
+      "position": [
+        -5.6,
+        1.05,
+        -29.2
+      ],
+      "size": [
+        2.2,
+        2.9,
+        2.0
+      ],
+      "facing": "south",
+      "nodeId": "n_unit_A37",
+      "cameraPosition": [
+        -5.6,
+        5.0,
+        -24.0
+      ],
+      "cameraTarget": [
+        -5.6,
+        2.3,
+        -29.2
+      ]
+    },
+    {
+      "unitId": "A38",
+      "objectName": "Outlet_A38",
+      "kind": "outlet",
+      "zone": "North Culinary Anchor",
+      "floor": "Ground Concourse",
+      "position": [
+        -2.8,
+        1.05,
+        -29.2
+      ],
+      "size": [
+        2.2,
+        2.9,
+        2.0
+      ],
+      "facing": "south",
+      "nodeId": "n_unit_A38",
+      "cameraPosition": [
+        -2.8,
+        5.0,
+        -24.0
+      ],
+      "cameraTarget": [
+        -2.8,
+        2.3,
+        -29.2
+      ]
+    },
+    {
+      "unitId": "V05",
+      "objectName": "Vacant_V05",
+      "kind": "vacant",
+      "zone": "North Culinary Anchor",
+      "floor": "Ground Concourse",
+      "position": [
+        0.0,
+        1.05,
+        -29.2
+      ],
+      "size": [
+        2.2,
+        2.9,
+        2.0
+      ],
+      "facing": "south",
+      "nodeId": "n_unit_V05",
+      "cameraPosition": [
+        0.0,
+        5.0,
+        -24.0
+      ],
+      "cameraTarget": [
+        0.0,
+        2.3,
+        -29.2
+      ]
+    },
+    {
+      "unitId": "A39",
+      "objectName": "Outlet_A39",
+      "kind": "outlet",
+      "zone": "North Culinary Anchor",
+      "floor": "Ground Concourse",
+      "position": [
+        2.8,
+        1.05,
+        -29.2
+      ],
+      "size": [
+        2.2,
+        2.9,
+        2.0
+      ],
+      "facing": "south",
+      "nodeId": "n_unit_A39",
+      "cameraPosition": [
+        2.8,
+        5.0,
+        -24.0
+      ],
+      "cameraTarget": [
+        2.8,
+        2.3,
+        -29.2
+      ]
+    },
+    {
+      "unitId": "A40",
+      "objectName": "Outlet_A40",
+      "kind": "outlet",
+      "zone": "North Culinary Anchor",
+      "floor": "Ground Concourse",
+      "position": [
+        5.6,
+        1.05,
+        -29.2
+      ],
+      "size": [
+        2.2,
+        2.9,
+        2.0
+      ],
+      "facing": "south",
+      "nodeId": "n_unit_A40",
+      "cameraPosition": [
+        5.6,
+        5.0,
+        -24.0
+      ],
+      "cameraTarget": [
+        5.6,
+        2.3,
+        -29.2
+      ]
+    }
+  ],
+  "seating": [
+    {
+      "id": "seat_01",
+      "x": -1.3,
+      "z": -7.8,
+      "seats": 18
+    },
+    {
+      "id": "seat_02",
+      "x": 1.3,
+      "z": -7.8,
+      "seats": 18
+    },
+    {
+      "id": "seat_03",
+      "x": -1.3,
+      "z": -10.5,
+      "seats": 18
+    },
+    {
+      "id": "seat_04",
+      "x": 1.3,
+      "z": -10.5,
+      "seats": 18
+    },
+    {
+      "id": "seat_05",
+      "x": -1.4,
+      "z": -16.2,
+      "seats": 22
+    },
+    {
+      "id": "seat_06",
+      "x": 1.4,
+      "z": -16.2,
+      "seats": 22
+    },
+    {
+      "id": "seat_07",
+      "x": -1.4,
+      "z": -19.2,
+      "seats": 22
+    },
+    {
+      "id": "seat_08",
+      "x": 1.4,
+      "z": -19.2,
+      "seats": 22
+    },
+    {
+      "id": "seat_09",
+      "x": -6.5,
+      "z": -10.4,
+      "seats": 14
+    },
+    {
+      "id": "seat_10",
+      "x": 6.5,
+      "z": -10.4,
+      "seats": 14
+    },
+    {
+      "id": "seat_11",
+      "x": -6.5,
+      "z": -17.5,
+      "seats": 16
+    },
+    {
+      "id": "seat_12",
+      "x": 6.5,
+      "z": -17.5,
+      "seats": 16
+    },
+    {
+      "id": "seat_13",
+      "x": -1.3,
+      "z": -24.4,
+      "seats": 15
+    },
+    {
+      "id": "seat_14",
+      "x": 1.3,
+      "z": -24.4,
+      "seats": 15
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "n_ent_main",
+        "x": 0.0,
+        "y": 1.05,
+        "z": 6.5,
+        "kind": "entrance",
+        "label": "Grand Central Portal (Bay 3)"
+      },
+      {
+        "id": "n_ent_west",
+        "x": -11.4,
+        "y": 1.05,
+        "z": 1.6,
+        "kind": "entrance",
+        "label": "West Step-Free Ramp Entry"
+      },
+      {
+        "id": "n_ent_east",
+        "x": 11.4,
+        "y": 1.05,
+        "z": 1.6,
+        "kind": "entrance",
+        "label": "East Concourse Entry"
+      },
+      {
+        "id": "n_w_foyer",
+        "x": -6.5,
+        "y": 1.05,
+        "z": 3.5,
+        "kind": "corridor",
+        "label": "West Arcade @ foyer"
+      },
+      {
+        "id": "n_c_foyer",
+        "x": 0.0,
+        "y": 1.05,
+        "z": 3.5,
+        "kind": "corridor",
+        "label": "Central Concourse @ foyer"
+      },
+      {
+        "id": "n_e_foyer",
+        "x": 6.5,
+        "y": 1.05,
+        "z": 3.5,
+        "kind": "corridor",
+        "label": "East Arcade @ foyer"
+      },
+      {
+        "id": "n_w_bridge",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -4.5,
+        "kind": "corridor",
+        "label": "West Arcade @ bridge"
+      },
+      {
+        "id": "n_c_bridge",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -4.5,
+        "kind": "corridor",
+        "label": "Central Concourse @ bridge"
+      },
+      {
+        "id": "n_e_bridge",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -4.5,
+        "kind": "corridor",
+        "label": "East Arcade @ bridge"
+      },
+      {
+        "id": "n_w_atrium_s",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -13.0,
+        "kind": "corridor",
+        "label": "West Arcade @ atrium_s"
+      },
+      {
+        "id": "n_c_atrium_s",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -13.0,
+        "kind": "corridor",
+        "label": "Central Concourse @ atrium_s"
+      },
+      {
+        "id": "n_e_atrium_s",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -13.0,
+        "kind": "corridor",
+        "label": "East Arcade @ atrium_s"
+      },
+      {
+        "id": "n_w_atrium_n",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -21.5,
+        "kind": "corridor",
+        "label": "West Arcade @ atrium_n"
+      },
+      {
+        "id": "n_c_atrium_n",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -21.5,
+        "kind": "corridor",
+        "label": "Central Concourse @ atrium_n"
+      },
+      {
+        "id": "n_e_atrium_n",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -21.5,
+        "kind": "corridor",
+        "label": "East Arcade @ atrium_n"
+      },
+      {
+        "id": "n_w_north",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -27.4,
+        "kind": "corridor",
+        "label": "West Arcade @ north"
+      },
+      {
+        "id": "n_c_north",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -27.4,
+        "kind": "corridor",
+        "label": "Central Concourse @ north"
+      },
+      {
+        "id": "n_e_north",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -27.4,
+        "kind": "corridor",
+        "label": "East Arcade @ north"
+      },
+      {
+        "id": "n_w_entry_jct",
+        "x": -6.5,
+        "y": 1.05,
+        "z": 1.6,
+        "kind": "corridor",
+        "label": "West Entry Junction"
+      },
+      {
+        "id": "n_e_entry_jct",
+        "x": 6.5,
+        "y": 1.05,
+        "z": 1.6,
+        "kind": "corridor",
+        "label": "East Entry Junction"
+      },
+      {
+        "id": "n_fac_concierge",
+        "x": 0.0,
+        "y": 1.05,
+        "z": 1.8,
+        "kind": "facility",
+        "label": "Central Station Concierge"
+      },
+      {
+        "id": "n_fac_dining_s",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -8.8,
+        "kind": "facility",
+        "label": "Heritage Courtyard Commons"
+      },
+      {
+        "id": "n_fac_stage",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -14.5,
+        "kind": "facility",
+        "label": "The Concourse Cultural Deck"
+      },
+      {
+        "id": "n_fac_dining_n",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -18.5,
+        "kind": "facility",
+        "label": "Clerestory Atrium Seating"
+      },
+      {
+        "id": "n_fac_restroom_w",
+        "x": -9.2,
+        "y": 1.05,
+        "z": -28.8,
+        "kind": "facility",
+        "label": "West Accessible Restrooms"
+      },
+      {
+        "id": "n_fac_restroom_e",
+        "x": 9.2,
+        "y": 1.05,
+        "z": -28.8,
+        "kind": "facility",
+        "label": "East Restrooms & Family Lounge"
+      },
+      {
+        "id": "n_unit_A01",
+        "x": -6.5,
+        "y": 1.05,
+        "z": 4.6,
+        "kind": "unit_front",
+        "label": "A01"
+      },
+      {
+        "id": "n_unit_A02",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -1.0,
+        "kind": "unit_front",
+        "label": "A02"
+      },
+      {
+        "id": "n_unit_A03",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -3.6,
+        "kind": "unit_front",
+        "label": "A03"
+      },
+      {
+        "id": "n_unit_A04",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -6.2,
+        "kind": "unit_front",
+        "label": "A04"
+      },
+      {
+        "id": "n_unit_A05",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -8.8,
+        "kind": "unit_front",
+        "label": "A05"
+      },
+      {
+        "id": "n_unit_A06",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -11.4,
+        "kind": "unit_front",
+        "label": "A06"
+      },
+      {
+        "id": "n_unit_A07",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -14.0,
+        "kind": "unit_front",
+        "label": "A07"
+      },
+      {
+        "id": "n_unit_A08",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -16.6,
+        "kind": "unit_front",
+        "label": "A08"
+      },
+      {
+        "id": "n_unit_A09",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -19.2,
+        "kind": "unit_front",
+        "label": "A09"
+      },
+      {
+        "id": "n_unit_A10",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -21.8,
+        "kind": "unit_front",
+        "label": "A10"
+      },
+      {
+        "id": "n_unit_V01",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -24.4,
+        "kind": "unit_front",
+        "label": "V01"
+      },
+      {
+        "id": "n_unit_A11",
+        "x": -6.5,
+        "y": 1.05,
+        "z": -27.0,
+        "kind": "unit_front",
+        "label": "A11"
+      },
+      {
+        "id": "n_unit_A12",
+        "x": 6.5,
+        "y": 1.05,
+        "z": 4.6,
+        "kind": "unit_front",
+        "label": "A12"
+      },
+      {
+        "id": "n_unit_A13",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -1.0,
+        "kind": "unit_front",
+        "label": "A13"
+      },
+      {
+        "id": "n_unit_A14",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -3.6,
+        "kind": "unit_front",
+        "label": "A14"
+      },
+      {
+        "id": "n_unit_A15",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -6.2,
+        "kind": "unit_front",
+        "label": "A15"
+      },
+      {
+        "id": "n_unit_A16",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -8.8,
+        "kind": "unit_front",
+        "label": "A16"
+      },
+      {
+        "id": "n_unit_A17",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -11.4,
+        "kind": "unit_front",
+        "label": "A17"
+      },
+      {
+        "id": "n_unit_A18",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -14.0,
+        "kind": "unit_front",
+        "label": "A18"
+      },
+      {
+        "id": "n_unit_A19",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -16.6,
+        "kind": "unit_front",
+        "label": "A19"
+      },
+      {
+        "id": "n_unit_A20",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -19.2,
+        "kind": "unit_front",
+        "label": "A20"
+      },
+      {
+        "id": "n_unit_A21",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -21.8,
+        "kind": "unit_front",
+        "label": "A21"
+      },
+      {
+        "id": "n_unit_V02",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -24.4,
+        "kind": "unit_front",
+        "label": "V02"
+      },
+      {
+        "id": "n_unit_A22",
+        "x": 6.5,
+        "y": 1.05,
+        "z": -27.0,
+        "kind": "unit_front",
+        "label": "A22"
+      },
+      {
+        "id": "n_unit_A23",
+        "x": 0.0,
+        "y": 1.05,
+        "z": 0.5,
+        "kind": "unit_front",
+        "label": "A23"
+      },
+      {
+        "id": "n_unit_A24",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -2.1,
+        "kind": "unit_front",
+        "label": "A24"
+      },
+      {
+        "id": "n_unit_A25",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -7.2,
+        "kind": "unit_front",
+        "label": "A25"
+      },
+      {
+        "id": "n_unit_A26",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -9.8,
+        "kind": "unit_front",
+        "label": "A26"
+      },
+      {
+        "id": "n_unit_A27",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -16.0,
+        "kind": "unit_front",
+        "label": "A27"
+      },
+      {
+        "id": "n_unit_A28",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -18.6,
+        "kind": "unit_front",
+        "label": "A28"
+      },
+      {
+        "id": "n_unit_V03",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -24.0,
+        "kind": "unit_front",
+        "label": "V03"
+      },
+      {
+        "id": "n_unit_A29",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -26.4,
+        "kind": "unit_front",
+        "label": "A29"
+      },
+      {
+        "id": "n_unit_A30",
+        "x": 0.0,
+        "y": 1.05,
+        "z": 0.5,
+        "kind": "unit_front",
+        "label": "A30"
+      },
+      {
+        "id": "n_unit_A31",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -2.1,
+        "kind": "unit_front",
+        "label": "A31"
+      },
+      {
+        "id": "n_unit_A32",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -7.2,
+        "kind": "unit_front",
+        "label": "A32"
+      },
+      {
+        "id": "n_unit_A33",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -9.8,
+        "kind": "unit_front",
+        "label": "A33"
+      },
+      {
+        "id": "n_unit_A34",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -16.0,
+        "kind": "unit_front",
+        "label": "A34"
+      },
+      {
+        "id": "n_unit_A35",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -18.6,
+        "kind": "unit_front",
+        "label": "A35"
+      },
+      {
+        "id": "n_unit_V04",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -24.0,
+        "kind": "unit_front",
+        "label": "V04"
+      },
+      {
+        "id": "n_unit_A36",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -26.4,
+        "kind": "unit_front",
+        "label": "A36"
+      },
+      {
+        "id": "n_unit_A37",
+        "x": -5.6,
+        "y": 1.05,
+        "z": -27.2,
+        "kind": "unit_front",
+        "label": "A37"
+      },
+      {
+        "id": "n_unit_A38",
+        "x": -2.8,
+        "y": 1.05,
+        "z": -27.2,
+        "kind": "unit_front",
+        "label": "A38"
+      },
+      {
+        "id": "n_unit_V05",
+        "x": 0.0,
+        "y": 1.05,
+        "z": -27.2,
+        "kind": "unit_front",
+        "label": "V05"
+      },
+      {
+        "id": "n_unit_A39",
+        "x": 2.8,
+        "y": 1.05,
+        "z": -27.2,
+        "kind": "unit_front",
+        "label": "A39"
+      },
+      {
+        "id": "n_unit_A40",
+        "x": 5.6,
+        "y": 1.05,
+        "z": -27.2,
+        "kind": "unit_front",
+        "label": "A40"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n_w_foyer",
+        "to": "n_c_foyer",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_foyer",
+        "to": "n_e_foyer",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_bridge",
+        "to": "n_c_bridge",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_bridge",
+        "to": "n_e_bridge",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_atrium_s",
+        "to": "n_c_atrium_s",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_atrium_s",
+        "to": "n_e_atrium_s",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_atrium_n",
+        "to": "n_c_atrium_n",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_atrium_n",
+        "to": "n_e_atrium_n",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_north",
+        "to": "n_c_north",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_north",
+        "to": "n_e_north",
+        "weight": 6.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_foyer",
+        "to": "n_w_bridge",
+        "weight": 8.0,
+        "accessible": true
+      },
+      {
+        "from": "n_c_foyer",
+        "to": "n_c_bridge",
+        "weight": 8.0,
+        "accessible": true
+      },
+      {
+        "from": "n_e_foyer",
+        "to": "n_e_bridge",
+        "weight": 8.0,
+        "accessible": true
+      },
+      {
+        "from": "n_w_bridge",
+        "to": "n_w_atrium_s",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_bridge",
+        "to": "n_c_atrium_s",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_e_bridge",
+        "to": "n_e_atrium_s",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_atrium_s",
+        "to": "n_w_atrium_n",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_c_atrium_s",
+        "to": "n_c_atrium_n",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_e_atrium_s",
+        "to": "n_e_atrium_n",
+        "weight": 8.5,
+        "accessible": true
+      },
+      {
+        "from": "n_w_atrium_n",
+        "to": "n_w_north",
+        "weight": 5.9,
+        "accessible": true
+      },
+      {
+        "from": "n_c_atrium_n",
+        "to": "n_c_north",
+        "weight": 5.9,
+        "accessible": true
+      },
+      {
+        "from": "n_e_atrium_n",
+        "to": "n_e_north",
+        "weight": 5.9,
+        "accessible": true
+      },
+      {
+        "from": "n_ent_main",
+        "to": "n_c_foyer",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_ent_west",
+        "to": "n_w_entry_jct",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_w_entry_jct",
+        "to": "n_w_foyer",
+        "weight": 1.9,
+        "accessible": true
+      },
+      {
+        "from": "n_w_entry_jct",
+        "to": "n_w_bridge",
+        "weight": 6.1,
+        "accessible": true
+      },
+      {
+        "from": "n_ent_east",
+        "to": "n_e_entry_jct",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_e_entry_jct",
+        "to": "n_e_foyer",
+        "weight": 1.9,
+        "accessible": true
+      },
+      {
+        "from": "n_e_entry_jct",
+        "to": "n_e_bridge",
+        "weight": 6.1,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_concierge",
+        "to": "n_c_foyer",
+        "weight": 1.7,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_dining_s",
+        "to": "n_c_bridge",
+        "weight": 4.3,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_dining_s",
+        "to": "n_c_atrium_s",
+        "weight": 4.2,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_stage",
+        "to": "n_c_atrium_s",
+        "weight": 1.5,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_dining_n",
+        "to": "n_fac_stage",
+        "weight": 4.0,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_dining_n",
+        "to": "n_c_atrium_n",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_restroom_w",
+        "to": "n_w_north",
+        "weight": 3.041,
+        "accessible": true
+      },
+      {
+        "from": "n_fac_restroom_e",
+        "to": "n_e_north",
+        "weight": 3.041,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A01",
+        "to": "n_w_foyer",
+        "weight": 1.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A01",
+        "to": "n_w_bridge",
+        "weight": 9.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A02",
+        "to": "n_w_bridge",
+        "weight": 3.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A02",
+        "to": "n_w_foyer",
+        "weight": 4.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A03",
+        "to": "n_w_bridge",
+        "weight": 0.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A03",
+        "to": "n_w_foyer",
+        "weight": 7.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A04",
+        "to": "n_w_bridge",
+        "weight": 1.7,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A04",
+        "to": "n_w_atrium_s",
+        "weight": 6.8,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A05",
+        "to": "n_w_atrium_s",
+        "weight": 4.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A05",
+        "to": "n_w_bridge",
+        "weight": 4.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A06",
+        "to": "n_w_atrium_s",
+        "weight": 1.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A06",
+        "to": "n_w_bridge",
+        "weight": 6.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A07",
+        "to": "n_w_atrium_s",
+        "weight": 1.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A07",
+        "to": "n_w_atrium_n",
+        "weight": 7.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A08",
+        "to": "n_w_atrium_s",
+        "weight": 3.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A08",
+        "to": "n_w_atrium_n",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A09",
+        "to": "n_w_atrium_n",
+        "weight": 2.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A09",
+        "to": "n_w_atrium_s",
+        "weight": 6.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A10",
+        "to": "n_w_atrium_n",
+        "weight": 0.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A10",
+        "to": "n_w_north",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V01",
+        "to": "n_w_atrium_n",
+        "weight": 2.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V01",
+        "to": "n_w_north",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A11",
+        "to": "n_w_north",
+        "weight": 0.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A11",
+        "to": "n_w_atrium_n",
+        "weight": 5.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A12",
+        "to": "n_e_foyer",
+        "weight": 1.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A12",
+        "to": "n_e_bridge",
+        "weight": 9.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A13",
+        "to": "n_e_bridge",
+        "weight": 3.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A13",
+        "to": "n_e_foyer",
+        "weight": 4.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A14",
+        "to": "n_e_bridge",
+        "weight": 0.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A14",
+        "to": "n_e_foyer",
+        "weight": 7.1,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A15",
+        "to": "n_e_bridge",
+        "weight": 1.7,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A15",
+        "to": "n_e_atrium_s",
+        "weight": 6.8,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A16",
+        "to": "n_e_atrium_s",
+        "weight": 4.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A16",
+        "to": "n_e_bridge",
+        "weight": 4.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A17",
+        "to": "n_e_atrium_s",
+        "weight": 1.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A17",
+        "to": "n_e_bridge",
+        "weight": 6.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A18",
+        "to": "n_e_atrium_s",
+        "weight": 1.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A18",
+        "to": "n_e_atrium_n",
+        "weight": 7.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A19",
+        "to": "n_e_atrium_s",
+        "weight": 3.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A19",
+        "to": "n_e_atrium_n",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A20",
+        "to": "n_e_atrium_n",
+        "weight": 2.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A20",
+        "to": "n_e_atrium_s",
+        "weight": 6.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A21",
+        "to": "n_e_atrium_n",
+        "weight": 0.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A21",
+        "to": "n_e_north",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V02",
+        "to": "n_e_atrium_n",
+        "weight": 2.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V02",
+        "to": "n_e_north",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A22",
+        "to": "n_e_north",
+        "weight": 0.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A22",
+        "to": "n_e_atrium_n",
+        "weight": 5.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A23",
+        "to": "n_c_foyer",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A23",
+        "to": "n_c_bridge",
+        "weight": 5.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A24",
+        "to": "n_c_bridge",
+        "weight": 2.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A24",
+        "to": "n_c_foyer",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A25",
+        "to": "n_c_bridge",
+        "weight": 2.7,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A25",
+        "to": "n_c_atrium_s",
+        "weight": 5.8,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A26",
+        "to": "n_c_atrium_s",
+        "weight": 3.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A26",
+        "to": "n_c_bridge",
+        "weight": 5.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A27",
+        "to": "n_c_atrium_s",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A27",
+        "to": "n_c_atrium_n",
+        "weight": 5.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A28",
+        "to": "n_c_atrium_n",
+        "weight": 2.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A28",
+        "to": "n_c_atrium_s",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V03",
+        "to": "n_c_atrium_n",
+        "weight": 2.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V03",
+        "to": "n_c_north",
+        "weight": 3.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A29",
+        "to": "n_c_north",
+        "weight": 1.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A29",
+        "to": "n_c_atrium_n",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A30",
+        "to": "n_c_foyer",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A30",
+        "to": "n_c_bridge",
+        "weight": 5.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A31",
+        "to": "n_c_bridge",
+        "weight": 2.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A31",
+        "to": "n_c_foyer",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A32",
+        "to": "n_c_bridge",
+        "weight": 2.7,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A32",
+        "to": "n_c_atrium_s",
+        "weight": 5.8,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A33",
+        "to": "n_c_atrium_s",
+        "weight": 3.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A33",
+        "to": "n_c_bridge",
+        "weight": 5.3,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A34",
+        "to": "n_c_atrium_s",
+        "weight": 3.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A34",
+        "to": "n_c_atrium_n",
+        "weight": 5.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A35",
+        "to": "n_c_atrium_n",
+        "weight": 2.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A35",
+        "to": "n_c_atrium_s",
+        "weight": 5.6,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V04",
+        "to": "n_c_atrium_n",
+        "weight": 2.5,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V04",
+        "to": "n_c_north",
+        "weight": 3.4,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A36",
+        "to": "n_c_north",
+        "weight": 1.0,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A36",
+        "to": "n_c_atrium_n",
+        "weight": 4.9,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A37",
+        "to": "n_c_north",
+        "weight": 5.604,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A37",
+        "to": "n_w_north",
+        "weight": 0.922,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A38",
+        "to": "n_c_north",
+        "weight": 2.807,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A38",
+        "to": "n_w_north",
+        "weight": 3.705,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_V05",
+        "to": "n_c_north",
+        "weight": 0.2,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A39",
+        "to": "n_c_north",
+        "weight": 2.807,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A39",
+        "to": "n_e_north",
+        "weight": 3.705,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A40",
+        "to": "n_c_north",
+        "weight": 5.604,
+        "accessible": true
+      },
+      {
+        "from": "n_unit_A40",
+        "to": "n_e_north",
+        "weight": 0.922,
+        "accessible": true
+      }
+    ]
+  }
+}

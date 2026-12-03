@@ -1,0 +1,12 @@
+# Exclude local build artifacts, Blender sources, and test captures from Vercel upload
+artifacts/
+assets-source/
+test-results/
+playwright-report/
+.next/
+node_modules/
+
+# Keep only optimized runtime GLBs for web delivery (unoptimized GLBs stay local)
+public/models/terminal-explorer.glb
+public/models/terminal-exterior.glb
+public/models/terminal-interior.glb

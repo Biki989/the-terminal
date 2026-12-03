@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "name": "THE TERMINAL",
+    "tagline": "RETAIL · FOOD · FUN",
+    "concept": "Guwahati Railway Station heritage pavilion — illustrative architectural dataset",
+    "units": "metres",
+    "isIllustrative": true
+  },
+  "pavilion": {
+    "width": 24.0,
+    "depth": 13.0,
+    "zFront": 6.5,
+    "zBack": -6.5,
+    "bayCount": 5,
+    "bayPitch": 4.36,
+    "bayCentersX": [-8.72, -4.36, 0.0, 4.36, 8.72],
+    "bayFrameWidth": 4.0,
+    "bayOpeningWidth": 3.3,
+    "pilasterWidth": 0.36,
+    "wallThickness": 0.42,
+    "plinthHeight": 1.05,
+    "plinthOverhangX": 0.75,
+    "plinthFrontZ": 7.45,
+    "stairsWidthBottom": 6.2,
+    "stairsWidthTop": 4.9,
+    "stairsFrontZ": 9.15,
+    "stairSteps": 3,
+    "bayBottomY": 1.05,
+    "bayTopY": 5.65,
+    "gableProjectionZ": 0.65,
+    "gableEaveY": 5.65,
+    "gablePeakY": 8.3,
+    "gableFinialTopY": 8.82,
+    "mainRoofEavesY": 6.95,
+    "mainRoofEavesWidth": 26.2,
+    "mainRoofSoffitWidth": 27.6,
+    "mainRoofEavesZ": 7.65,
+    "mainRoofRidgeY": 11.65,
+    "mainRoofRidgeWidth": 19.4,
+    "mainRoofRidgeDepth": 5.2,
+    "lanternX": [-12.85, 12.85],
+    "lanternZ": 6.85,
+    "lanternTopY": 6.65,
+    "lanternBottomY": 5.25,
+    "shrubClusters": [
+      { "id": "shrub_left", "x": -12.75, "y": 0.0, "z": 7.25 },
+      { "id": "shrub_right", "x": 12.75, "y": 0.0, "z": 7.25 }
+    ]
+  },
+  "rearHall": {
+    "width": 23.4,
+    "zStart": -6.5,
+    "zEnd": -30.5,
+    "wallHeight": 6.3,
+    "eavesY": 6.3,
+    "clerestoryBaseY": 7.6,
+    "clerestoryRidgeY": 10.2,
+    "skylightWidth": 9.2
+  },
+  "materials": {
+    "terracottaWall": { "color": "#8E2B24", "roughness": 0.74, "metalness": 0.04 },
+    "plasterTrim": { "color": "#C96A52", "roughness": 0.62, "metalness": 0.05 },
+    "roofTile": { "color": "#73201B", "roughness": 0.78, "metalness": 0.06 },
+    "darkTimber": { "color": "#38211B", "roughness": 0.56, "metalness": 0.04 },
+    "antiqueBrass": { "color": "#D49B35", "roughness": 0.34, "metalness": 0.84 },
+    "plinthStone": { "color": "#D9CBB8", "roughness": 0.82, "metalness": 0.02 },
+    "roadAsphalt": { "color": "#261E1D", "roughness": 0.88, "metalness": 0.02 },
+    "windowGlass": { "color": "#D8C8B4", "roughness": 0.12, "metalness": 0.15, "opacity": 0.36 },
+    "lanternEmissive": { "color": "#FFC567", "intensity": 2.4 },
+    "foliage": { "color": "#2F4E35", "roughness": 0.85, "metalness": 0.0 }
+  },
+  "cameras": {
+    "heroOrthographic": { "position": [0.0, 5.27, 68.5], "target": [0.0, 5.27, 0.0], "fov": 14.78, "frustumHeight": 17.778 },
+    "frontPerspective": { "position": [0.0, 4.6, 29.5], "target": [0.0, 5.0, 2.0], "fov": 38 },
+    "threeQuarter": { "position": [18.5, 9.2, 23.5], "target": [0.0, 4.6, 0.5], "fov": 38 },
+    "entranceApproach": { "position": [0.0, 2.4, 12.2], "target": [0.0, 2.5, 2.5], "fov": 42 },
+    "interiorReveal": { "position": [0.0, 2.7, 3.2], "target": [0.0, 2.4, -14.5], "fov": 52 },
+    "explorerCutaway": { "position": [24.0, 22.0, 18.0], "target": [0.0, 2.0, -11.5], "fov": 40 },
+    "topDownPlan": { "position": [0.0, 44.0, -11.5], "target": [0.0, 1.0, -11.5], "fov": 35 }
+  },
+  "entrances": [
+    { "id": "ent_main", "name": "Grand Central Portal (Bay 3)", "position": [0.0, 1.05, 6.5], "nodeId": "n_ent_main" },
+    { "id": "ent_west", "name": "West Veranda Access Ramp", "position": [-12.0, 1.05, 1.5], "nodeId": "n_ent_west" },
+    { "id": "ent_east", "name": "East Concourse Entry", "position": [12.0, 1.05, 1.5], "nodeId": "n_ent_east" }
+  ],
+  "facilities": [
+    { "id": "fac_concierge", "name": "Central Station Concierge & PNR Desk", "type": "info", "position": [0.0, 1.05, 2.0], "nodeId": "n_c_foyer" },
+    { "id": "fac_dining_south", "name": "Heritage Courtyard Seating (110 Seats)", "type": "seating", "position": [0.0, 1.05, -9.5], "nodeId": "n_c_dining_s" },
+    { "id": "fac_dining_north", "name": "Clerestory Atrium Commons (140 Seats)", "type": "seating", "position": [0.0, 1.05, -19.5], "nodeId": "n_c_dining_n" },
+    { "id": "fac_stage", "name": "The Concourse Cultural Deck", "type": "stage", "position": [0.0, 1.05, -14.5], "nodeId": "n_c_atrium" },
+    { "id": "fac_restroom_west", "name": "West Accessible Restrooms & Baby Care", "type": "restroom", "position": [-9.5, 1.05, -28.8], "nodeId": "n_w_north_end" },
+    { "id": "fac_restroom_east", "name": "East Restrooms & Family Lounge", "type": "restroom", "position": [9.5, 1.05, -28.8], "nodeId": "n_e_north_end" },
+    { "id": "fac_ramp", "name": "Step-Free Barrier-Free West Ramp", "type": "accessibility", "position": [-12.4, 0.5, 2.2], "nodeId": "n_ent_west" }
+  ]
+}

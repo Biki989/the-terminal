@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="THE TERMINAL Emblem">
+  <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="6.5"/>
+  <!-- Top horizontal monumental capital bar -->
+  <path d="M 24 32 H 96 L 88 43 H 66 V 104 H 54 V 43 H 32 Z" fill="currentColor"/>
+  <!-- Left flanking pillar / inward rail -->
+  <path d="M 28 49 H 48 V 59 H 39 V 96 H 28 Z" fill="currentColor"/>
+  <!-- Right flanking pillar / inward rail -->
+  <path d="M 72 49 H 92 V 96 H 81 V 59 H 72 Z" fill="currentColor"/>
+</svg>

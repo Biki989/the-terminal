@@ -1,0 +1,140 @@
+[
+  {
+    "path": "/media/architecture/pavilion-cutaway.png",
+    "sizeBytes": 1473157,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/architecture/pavilion-daylight.png",
+    "sizeBytes": 1298984,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/architecture/pavilion-twilight.png",
+    "sizeBytes": 1199535,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/architecture/vacant-unit-showcase.png",
+    "sizeBytes": 1033148,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/cinematic/arrival-mobile.mp4",
+    "sizeBytes": 423866,
+    "type": "video"
+  },
+  {
+    "path": "/media/cinematic/arrival.mp4",
+    "sizeBytes": 1026037,
+    "type": "video"
+  },
+  {
+    "path": "/media/cinematic/enter-mobile.mp4",
+    "sizeBytes": 472069,
+    "type": "video"
+  },
+  {
+    "path": "/media/cinematic/enter.mp4",
+    "sizeBytes": 1064135,
+    "type": "video"
+  },
+  {
+    "path": "/media/cinematic/evening-mobile.mp4",
+    "sizeBytes": 319496,
+    "type": "video"
+  },
+  {
+    "path": "/media/cinematic/evening.mp4",
+    "sizeBytes": 766866,
+    "type": "video"
+  },
+  {
+    "path": "/media/food/artisan-pizza.png",
+    "sizeBytes": 1217835,
+    "type": "image",
+    "dimensions": "1200x900"
+  },
+  {
+    "path": "/media/food/assam-chai.png",
+    "sizeBytes": 1688718,
+    "type": "image",
+    "dimensions": "1200x896"
+  },
+  {
+    "path": "/media/food/cafe-roastery.png",
+    "sizeBytes": 1551687,
+    "type": "image",
+    "dimensions": "1200x896"
+  },
+  {
+    "path": "/media/food/grill-feast.png",
+    "sizeBytes": 1715940,
+    "type": "image",
+    "dimensions": "1200x896"
+  },
+  {
+    "path": "/media/food/pan-asian-momos.png",
+    "sizeBytes": 1168179,
+    "type": "image",
+    "dimensions": "1200x900"
+  },
+  {
+    "path": "/media/food/patisserie-waffles.png",
+    "sizeBytes": 1613162,
+    "type": "image",
+    "dimensions": "1200x896"
+  },
+  {
+    "path": "/media/food/regional-thali.png",
+    "sizeBytes": 1232856,
+    "type": "image",
+    "dimensions": "1200x900"
+  },
+  {
+    "path": "/media/food/wraps-bowls.png",
+    "sizeBytes": 1737514,
+    "type": "image",
+    "dimensions": "1200x896"
+  },
+  {
+    "path": "/media/lifestyle/acoustic-deck.png",
+    "sizeBytes": 1211315,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/lifestyle/artisan-market.png",
+    "sizeBytes": 1171156,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/lifestyle/night-dining-atrium.png",
+    "sizeBytes": 2051932,
+    "type": "image",
+    "dimensions": "1376x768"
+  },
+  {
+    "path": "/media/posters/arrival.jpg",
+    "sizeBytes": 69420,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/posters/enter.jpg",
+    "sizeBytes": 27708,
+    "type": "image",
+    "dimensions": "1280x720"
+  },
+  {
+    "path": "/media/posters/evening.jpg",
+    "sizeBytes": 47022,
+    "type": "image",
+    "dimensions": "1280x720"
+  }
+]
