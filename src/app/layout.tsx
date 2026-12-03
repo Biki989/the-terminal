@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { getSiteUrl } from "@/lib/site-url";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -34,20 +34,13 @@ export const metadata: Metadata = {
     template: "%s | THE TERMINAL",
   },
   description:
-    "From Lines to Life: A 24×7 culinary, retail, and cultural destination inspired by Guwahati Railway Station journeys, curated in aubergine, ice silver, lavender, and marigold.",
+    "From Lines to Life: A 24×7 food, retail, and cultural architectural destination inspired by the heritage lines of Guwahati Railway Station.",
   openGraph: {
     title: "THE TERMINAL — From Lines to Life",
     description:
-      "3D kinetic portfolio & architectural culinary concourse featuring 40+ illustrative restaurant studios and 250 commons seats.",
+      "Interactive 3D architectural destination featuring 40+ illustrative culinary identities, 250 dining seats, and heritage station inspiration.",
     type: "website",
-    images: [
-      {
-        url: "/media/architecture/terminal-aubergine-atrium.jpg",
-        width: 1280,
-        height: 720,
-        alt: "THE TERMINAL Vaulted Aubergine & Ice Silver Concourse",
-      },
-    ],
+    images: [{ url: "/media/architecture/pavilion-twilight.png", width: 1280, height: 720, alt: "THE TERMINAL Heritage Pavilion" }],
   },
   icons: {
     icon: "/brand/terminal-logo.svg",
@@ -59,9 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${cormorant.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-dvh flex flex-col bg-[#170D20] text-[#EEF2F8]">
+      <body className="min-h-dvh flex flex-col bg-[#761E1A] text-[#F2E8D8]">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

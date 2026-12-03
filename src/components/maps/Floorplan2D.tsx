@@ -37,7 +37,7 @@ export function Floorplan2D({
       : null;
 
   return (
-    <div className={`w-full overflow-hidden border border-[#EEF2F8]/20 bg-[#140A1C] ${compact ? "p-2" : "p-4"}`}>
+    <div className={`w-full overflow-hidden border border-[#F2E8D8]/20 bg-[#1B1614] ${compact ? "p-2" : "p-4"}`}>
       <svg
         viewBox="-14 -0.5 28 42.5"
         className="mx-auto h-auto max-h-[640px] w-full"
@@ -45,10 +45,10 @@ export function Floorplan2D({
         aria-label="Conceptual 2D Floorplan of THE TERMINAL showing 40 outlets, 5 vacant commercial units, walkable corridors, and seating commons"
       >
         {/* Building envelope */}
-        <rect x="-12" y={sy(-30.5)} width="24" height="37" fill="#21132D" stroke="#DFD5F2" strokeWidth="0.22" />
+        <rect x="-12" y={sy(-30.5)} width="24" height="37" fill="#2A1412" stroke="#C45C43" strokeWidth="0.22" />
         {/* Front 5-gable veranda steps indicator */}
-        <rect x="-3.1" y={sy(6.5)} width="6.2" height="2.6" fill="#21132D" stroke="#F2A72C" strokeWidth="0.14" />
-        <text x="0" y={sy(8.1)} textAnchor="middle" fill="#F2A72C" fontSize="0.82" fontFamily="monospace">
+        <rect x="-3.1" y={sy(6.5)} width="6.2" height="2.6" fill="#40100F" stroke="#E6AB3C" strokeWidth="0.14" />
+        <text x="0" y={sy(8.1)} textAnchor="middle" fill="#E6AB3C" fontSize="0.82" fontFamily="monospace">
           MAIN PORTAL (BAY 3)
         </text>
 
@@ -64,7 +64,7 @@ export function Floorplan2D({
                 y={top}
                 width={c.width}
                 height={h}
-                fill="#2C1A3B"
+                fill="#332724"
                 opacity="0.7"
               />
             );
@@ -79,7 +79,7 @@ export function Floorplan2D({
                 y={sy(c.z) - c.width / 2}
                 width={w}
                 height={c.width}
-                fill="#2C1A3B"
+                fill="#332724"
                 opacity="0.7"
               />
             );
@@ -96,19 +96,19 @@ export function Floorplan2D({
             width="1.6"
             height="1.0"
             rx="0.15"
-            fill="#38224A"
-            stroke="#DFD5F2"
+            fill="#5C3B31"
+            stroke="#C45C43"
             strokeWidth="0.06"
           />
         ))}
 
         {/* Restrooms at North Corners */}
-        <rect x="-11.2" y={sy(-30.2)} width="3.5" height="2.2" fill="#140A1C" stroke="#EEF2F8" strokeWidth="0.08" opacity="0.75" />
-        <text x="-9.45" y={sy(-29.0)} textAnchor="middle" fill="#EEF2F8" fontSize="0.6" fontFamily="monospace">
+        <rect x="-11.2" y={sy(-30.2)} width="3.5" height="2.2" fill="#211D1A" stroke="#F2E8D8" strokeWidth="0.08" opacity="0.75" />
+        <text x="-9.45" y={sy(-29.0)} textAnchor="middle" fill="#F2E8D8" fontSize="0.6" fontFamily="monospace">
           WC (W)
         </text>
-        <rect x="7.7" y={sy(-30.2)} width="3.5" height="2.2" fill="#140A1C" stroke="#EEF2F8" strokeWidth="0.08" opacity="0.75" />
-        <text x="9.45" y={sy(-29.0)} textAnchor="middle" fill="#EEF2F8" fontSize="0.6" fontFamily="monospace">
+        <rect x="7.7" y={sy(-30.2)} width="3.5" height="2.2" fill="#211D1A" stroke="#F2E8D8" strokeWidth="0.08" opacity="0.75" />
+        <text x="9.45" y={sy(-29.0)} textAnchor="middle" fill="#F2E8D8" fontSize="0.6" fontFamily="monospace">
           WC (E)
         </text>
 
@@ -150,19 +150,19 @@ export function Floorplan2D({
                 rx="0.12"
                 fill={
                   isSelected
-                    ? "#F2A72C"
+                    ? "#E6AB3C"
                     : isVacant
                       ? "#4F4028"
-                      : "#532B78"
+                      : "#761E1A"
                 }
-                stroke={isSelected ? "#FFFFFF" : isVacant ? "#F2A72C" : "#DFD5F2"}
+                stroke={isSelected ? "#FFFFFF" : isVacant ? "#E6AB3C" : "#C45C43"}
                 strokeWidth={isSelected ? "0.2" : "0.09"}
               />
               <text
                 x={ux}
                 y={sy(uz) + 0.22}
                 textAnchor="middle"
-                fill={isSelected ? "#140A1C" : "#EEF2F8"}
+                fill={isSelected ? "#211D1A" : "#F2E8D8"}
                 fontSize="0.58"
                 fontWeight="bold"
                 fontFamily="monospace"
@@ -178,7 +178,7 @@ export function Floorplan2D({
           <polyline
             points={routePoints}
             fill="none"
-            stroke="#F2A72C"
+            stroke="#E6AB3C"
             strokeWidth="0.34"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -190,12 +190,12 @@ export function Floorplan2D({
         {showFacilities &&
           arch.entrances.map((ent) => (
             <g key={ent.id}>
-              <circle cx={ent.position[0]} cy={sy(ent.position[2])} r="0.46" fill="#F2A72C" />
+              <circle cx={ent.position[0]} cy={sy(ent.position[2])} r="0.46" fill="#E6AB3C" />
               <text
                 x={ent.position[0]}
                 y={sy(ent.position[2]) + 0.16}
                 textAnchor="middle"
-                fill="#140A1C"
+                fill="#211D1A"
                 fontSize="0.42"
                 fontWeight="bold"
                 fontFamily="monospace"
@@ -207,16 +207,16 @@ export function Floorplan2D({
       </svg>
 
       {!compact && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2F8]/12 pt-2.5 font-mono text-[10px] text-[#EEF2F8]/75">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F2E8D8]/12 pt-2.5 font-mono text-[10px] text-[#F2E8D8]/75">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 bg-[#170D20] ring-1 ring-[#DFD5F2]" /> Culinary Outlet (A01–A40)
+              <span className="h-2.5 w-2.5 bg-[#761E1A] ring-1 ring-[#C45C43]" /> Culinary Outlet (A01–A40)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 bg-[#4F4028] ring-1 ring-[#F2A72C]" /> Vacant Leasing Unit (V01–V05)
+              <span className="h-2.5 w-2.5 bg-[#4F4028] ring-1 ring-[#E6AB3C]" /> Vacant Leasing Unit (V01–V05)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 bg-[#38224A]" /> 250 Dining Seats
+              <span className="h-2.5 w-2.5 bg-[#5C3B31]" /> 250 Dining Seats
             </span>
           </div>
           <span>Conceptual 24m × 37m layout</span>

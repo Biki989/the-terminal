@@ -66,29 +66,29 @@ export function OutletDirectory() {
   }, [mapOutlet]);
 
   return (
-    <div className="bg-[#F2EDF9] text-[#140A1C]">
+    <div className="bg-[#F2E8D8] text-[#211D1A]">
       {/* Editorial Header */}
-      <section className="border-b border-[#140A1C]/15 bg-[#170D20] py-14 text-[#EEF2F8] sm:py-20">
+      <section className="border-b border-[#211D1A]/15 bg-[#761E1A] py-14 text-[#F2E8D8] sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#F2A72C]">
+          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#E6AB3C]">
             Culinary & Café Directory · 40 Illustrative Kitchens
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
             Every flavour along{" "}
-            <span className="font-serif italic font-normal text-[#F2A72C]">the concourse.</span>
+            <span className="font-serif italic font-normal text-[#E6AB3C]">the concourse.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#EEF2F8]/82 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#F2E8D8]/82 sm:text-base">
             Explore global quick-service favourites, 24×7 specialty roasteries, Indian heritage kitchens, and five original Assamese culinary concepts. All tenants represent illustrative showcase concepts until confirmed.
           </p>
         </div>
       </section>
 
       {/* Controls Bar */}
-      <section className="sticky top-16 z-30 border-b border-[#140A1C]/15 bg-[#E6DEF5]/95 py-4 backdrop-blur-md">
+      <section className="sticky top-16 z-30 border-b border-[#211D1A]/15 bg-[#EFE3D0]/95 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <div className="relative min-w-[230px] flex-1 sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#532B78]" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#761E1A]" aria-hidden="true" />
               <label htmlFor="directory-search" className="sr-only">
                 Search restaurants
               </label>
@@ -102,7 +102,7 @@ export function OutletDirectory() {
                   syncUrl({ q: val });
                 }}
                 placeholder="Search Subway, pizza, momos, chai..."
-                className="min-h-[44px] w-full border border-[#140A1C]/25 bg-[#F2EDF9] pl-9 pr-3 text-sm text-[#140A1C] placeholder:text-[#3D2B4F]/70 focus:border-[#532B78] focus:outline-none"
+                className="min-h-[44px] w-full border border-[#211D1A]/25 bg-[#F2E8D8] pl-9 pr-3 text-sm text-[#211D1A] placeholder:text-[#4E423B]/70 focus:border-[#761E1A] focus:outline-none"
               />
             </div>
 
@@ -118,7 +118,7 @@ export function OutletDirectory() {
                   setSortBy(v);
                   syncUrl({ sort: v });
                 }}
-                className="min-h-[44px] cursor-pointer border border-[#140A1C]/25 bg-[#F2EDF9] px-3 font-mono text-xs uppercase text-[#140A1C]"
+                className="min-h-[44px] cursor-pointer border border-[#211D1A]/25 bg-[#F2E8D8] px-3 font-mono text-xs uppercase text-[#211D1A]"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="name">Sort: A – Z</option>
@@ -128,11 +128,11 @@ export function OutletDirectory() {
           </div>
 
           <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-xs text-[#3D2B4F]" aria-live="polite">
-              <strong className="text-[#532B78]">{filtered.length}</strong> of {OUTLETS.length} outlets
+            <p className="font-mono text-xs text-[#4E423B]" aria-live="polite">
+              <strong className="text-[#761E1A]">{filtered.length}</strong> of {OUTLETS.length} outlets
             </p>
 
-            <div className="flex border border-[#140A1C]/25 bg-[#F2EDF9]" role="group" aria-label="Directory View Mode">
+            <div className="flex border border-[#211D1A]/25 bg-[#F2E8D8]" role="group" aria-label="Directory View Mode">
               {(
                 [
                   { id: "grid", label: "Grid", icon: LayoutGrid },
@@ -152,7 +152,7 @@ export function OutletDirectory() {
                     }}
                     aria-pressed={active}
                     className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase ${
-                      active ? "bg-[#170D20] text-[#EEF2F8]" : "text-[#140A1C] hover:bg-[#DCD0F0]"
+                      active ? "bg-[#761E1A] text-[#F2E8D8]" : "text-[#211D1A] hover:bg-[#E5D7C1]"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,8 +179,8 @@ export function OutletDirectory() {
                 aria-pressed={active}
                 className={`min-h-[36px] cursor-pointer px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition ${
                   active
-                    ? "bg-[#170D20] text-[#F2A72C]"
-                    : "border border-[#140A1C]/20 bg-[#F2EDF9] text-[#140A1C] hover:border-[#532B78]"
+                    ? "bg-[#761E1A] text-[#E6AB3C]"
+                    : "border border-[#211D1A]/20 bg-[#F2E8D8] text-[#211D1A] hover:border-[#761E1A]"
                 }`}
               >
                 {cat}
@@ -193,9 +193,9 @@ export function OutletDirectory() {
       {/* Main Directory Content */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {filtered.length === 0 ? (
-          <div className="border border-[#140A1C]/20 bg-[#E6DEF5] p-12 text-center">
-            <p className="text-xl font-bold text-[#532B78]">No culinary concepts match your filters.</p>
-            <p className="mt-2 text-sm text-[#3D2B4F]">
+          <div className="border border-[#211D1A]/20 bg-[#EFE3D0] p-12 text-center">
+            <p className="text-xl font-bold text-[#761E1A]">No culinary concepts match your filters.</p>
+            <p className="mt-2 text-sm text-[#4E423B]">
               Try clearing your search term or switching back to all cuisine genres.
             </p>
             <button
@@ -205,7 +205,7 @@ export function OutletDirectory() {
                 setCuisine("All");
                 syncUrl({ q: "", cuisine: "All" });
               }}
-              className="mt-5 min-h-[44px] cursor-pointer bg-[#170D20] px-5 py-2 font-mono text-xs uppercase tracking-wider text-[#EEF2F8]"
+              className="mt-5 min-h-[44px] cursor-pointer bg-[#761E1A] px-5 py-2 font-mono text-xs uppercase tracking-wider text-[#F2E8D8]"
             >
               Reset Directory Filters
             </button>
@@ -222,70 +222,70 @@ export function OutletDirectory() {
             </div>
             <div className="lg:col-span-5">
               {mapOutlet ? (
-                <div className="border border-[#140A1C]/20 bg-[#E6DEF5] p-6">
+                <div className="border border-[#211D1A]/20 bg-[#EFE3D0] p-6">
                   <img
                     src={mapOutlet.heroImage}
                     alt={mapOutlet.name}
                     className="aspect-[4/3] w-full object-cover"
                   />
-                  <div className="mt-4 flex items-center justify-between font-mono text-xs text-[#532B78]">
+                  <div className="mt-4 flex items-center justify-between font-mono text-xs text-[#761E1A]">
                     <span>UNIT {mapOutlet.unitId}</span>
                     <span>{mapOutlet.zone}</span>
                   </div>
                   <h2 className="mt-1 text-2xl font-bold">{mapOutlet.name}</h2>
-                  <p className="mt-2 text-sm text-[#3D2B4F]">{mapOutlet.description}</p>
+                  <p className="mt-2 text-sm text-[#4E423B]">{mapOutlet.description}</p>
                   {mapRoute?.found && (
-                    <p className="mt-3 border-t border-[#140A1C]/15 pt-3 font-mono text-xs text-[#532B78]">
+                    <p className="mt-3 border-t border-[#211D1A]/15 pt-3 font-mono text-xs text-[#761E1A]">
                       Route from Grand Central Portal: {mapRoute.distanceMetres} m (~{mapRoute.estimatedMinutes} min)
                     </p>
                   )}
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link
                       href={`/outlets/${mapOutlet.slug}`}
-                      className="inline-flex min-h-[44px] items-center bg-[#170D20] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#EEF2F8]"
+                      className="inline-flex min-h-[44px] items-center bg-[#761E1A] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F2E8D8]"
                     >
                       Open Outlet Profile →
                     </Link>
                     <Link
                       href={`/explore?unit=${mapOutlet.unitId}`}
-                      className="inline-flex min-h-[44px] items-center border border-[#532B78] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#532B78]"
+                      className="inline-flex min-h-[44px] items-center border border-[#761E1A] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#761E1A]"
                     >
                       Locate in 3D
                     </Link>
                   </div>
                 </div>
               ) : (
-                <div className="border border-[#140A1C]/20 bg-[#E6DEF5] p-6 font-mono text-sm">
+                <div className="border border-[#211D1A]/20 bg-[#EFE3D0] p-6 font-mono text-sm">
                   Select any unit booth on the floorplan to view details and corridor directions.
                 </div>
               )}
             </div>
           </div>
         ) : viewMode === "list" ? (
-          <div className="divide-y divide-[#140A1C]/15 border border-[#140A1C]/15 bg-[#E6DEF5]">
+          <div className="divide-y divide-[#211D1A]/15 border border-[#211D1A]/15 bg-[#EFE3D0]">
             {filtered.map((o) => (
               <Link
                 key={o.unitId}
                 href={`/outlets/${o.slug}`}
-                className="group flex flex-col justify-between gap-4 p-5 transition hover:bg-[#DCD0F0] sm:flex-row sm:items-center"
+                className="group flex flex-col justify-between gap-4 p-5 transition hover:bg-[#E5D7C1] sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-4">
-                  <span className="shrink-0 bg-[#170D20] px-2.5 py-1 font-mono text-xs font-bold text-[#F2A72C]">
+                  <span className="shrink-0 bg-[#761E1A] px-2.5 py-1 font-mono text-xs font-bold text-[#E6AB3C]">
                     {o.unitId}
                   </span>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-bold text-[#140A1C] group-hover:text-[#532B78]">{o.name}</h2>
+                      <h2 className="text-lg font-bold text-[#211D1A] group-hover:text-[#761E1A]">{o.name}</h2>
                       {o.isIndependentConcept && (
-                        <span className="inline-flex items-center gap-1 border border-[#532B78]/40 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#532B78]">
+                        <span className="inline-flex items-center gap-1 border border-[#761E1A]/40 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#761E1A]">
                           <Sparkles className="h-2.5 w-2.5" aria-hidden="true" /> Original Concept
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-sm text-[#3D2B4F]">{o.description}</p>
+                    <p className="mt-0.5 text-sm text-[#4E423B]">{o.description}</p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-4 font-mono text-xs text-[#532B78]">
+                <div className="flex shrink-0 items-center gap-4 font-mono text-xs text-[#761E1A]">
                   <span>{o.cuisine}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </div>
@@ -298,9 +298,9 @@ export function OutletDirectory() {
               <Link
                 key={o.unitId}
                 href={`/outlets/${o.slug}`}
-                className="group flex flex-col overflow-hidden border border-[#140A1C]/15 bg-[#E6DEF5] transition hover:border-[#532B78]"
+                className="group flex flex-col overflow-hidden border border-[#211D1A]/15 bg-[#EFE3D0] transition hover:border-[#761E1A]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#140A1C]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#211D1A]">
                   <img
                     src={o.thumbnail}
                     alt={`${o.name} — ${o.cuisine}`}
@@ -308,11 +308,11 @@ export function OutletDirectory() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span className="bg-[#140A1C]/90 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-[#F2A72C]">
+                    <span className="bg-[#211D1A]/90 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-[#E6AB3C]">
                       UNIT {o.unitId}
                     </span>
                     {o.isIndependentConcept && (
-                      <span className="bg-[#170D20] px-2 py-1 font-mono text-[10px] uppercase text-[#EEF2F8]">
+                      <span className="bg-[#761E1A] px-2 py-1 font-mono text-[10px] uppercase text-[#F2E8D8]">
                         Original
                       </span>
                     )}
@@ -320,15 +320,15 @@ export function OutletDirectory() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#532B78]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#761E1A]">
                       {o.cuisine}
                     </p>
-                    <h2 className="mt-1 text-xl font-bold text-[#140A1C] group-hover:text-[#532B78]">
+                    <h2 className="mt-1 text-xl font-bold text-[#211D1A] group-hover:text-[#761E1A]">
                       {o.name}
                     </h2>
-                    <p className="mt-2 line-clamp-2 text-sm text-[#3D2B4F]">{o.description}</p>
+                    <p className="mt-2 line-clamp-2 text-sm text-[#4E423B]">{o.description}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#140A1C]/12 pt-3 font-mono text-[11px] text-[#532B78]">
+                  <div className="mt-4 flex items-center justify-between border-t border-[#211D1A]/12 pt-3 font-mono text-[11px] text-[#761E1A]">
                     <span>{o.zone}</span>
                     <span>Explore Menu →</span>
                   </div>

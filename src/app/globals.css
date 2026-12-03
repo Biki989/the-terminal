@@ -1,42 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #0f0814;
-  --bg-aubergine: #170d20;
-  --bg-plum: #231431;
-  --bg-plum-elevated: #2e1b3f;
-  --bg-lavender: #f2edf9;
-  --bg-lavender-soft: #e6def5;
-  --ink-silver: #eef2f8;
-  --ink-silver-muted: #aab6ca;
-  --ink-lavender: #dfd5f2;
-  --ink-marigold: #f2a72c;
-  --ink-void: #140a1c;
-  --background: #170d20;
-  --foreground: #eef2f8;
+  --color-burgundy: #761e1a;
+  --color-wine: #40100f;
+  --color-terracotta: #c45c43;
+  --color-gold: #e6ab3c;
+  --color-ivory: #f2e8d8;
+  --color-ivory-muted: #e5d7c1;
+  --color-charcoal: #211d1a;
+  --color-ink-soft: #4e423b;
+  --background: #761e1a;
+  --foreground: #f2e8d8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-void: var(--bg-void);
-  --color-aubergine: var(--bg-aubergine);
-  --color-plum: var(--bg-plum);
-  --color-lavender: var(--bg-lavender);
-  --color-lavender-soft: var(--bg-lavender-soft);
-  --color-silver: var(--ink-silver);
-  --color-silver-muted: var(--ink-silver-muted);
-  --color-pale-lavender: var(--ink-lavender);
-  --color-marigold: var(--ink-marigold);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --color-burgundy: var(--color-burgundy);
+  --color-wine: var(--color-wine);
+  --color-terracotta: var(--color-terracotta);
+  --color-gold: var(--color-gold);
+  --color-ivory: var(--color-ivory);
+  --color-ivory-muted: var(--color-ivory-muted);
+  --color-charcoal: var(--color-charcoal);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-aubergine);
-  color: var(--ink-silver);
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,9 +41,9 @@ html {
 }
 
 body {
-  background-color: var(--bg-aubergine);
-  color: var(--ink-silver);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
@@ -75,13 +70,22 @@ p {
   text-wrap: pretty;
 }
 
+/* Subtle horizontal scrollbar hide helper for mobile snap rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::selection {
-  background-color: #f2a72c;
-  color: #140a1c;
+  background-color: #e6ab3c;
+  color: #211d1a;
 }
 
 :focus-visible {
-  outline: 2px solid #f2a72c;
+  outline: 2px solid #e6ab3c;
   outline-offset: 3px;
 }
 
@@ -90,8 +94,8 @@ p {
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: #f2a72c;
-  color: #140a1c;
+  background: #e6ab3c;
+  color: #211d1a;
   padding: 0.75rem 1.25rem;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 0.875rem;
@@ -103,29 +107,26 @@ p {
   top: 1rem;
 }
 
-.aubergine-glass {
-  background: rgba(25, 14, 35, 0.72);
-  border: 1px solid rgba(238, 242, 248, 0.14);
-  box-shadow: inset 0 1px 0 rgba(223, 213, 242, 0.12), 0 18px 42px rgba(8, 3, 14, 0.45);
-}
-
 .split-flap-cell {
-  background: linear-gradient(180deg, #251533 0%, #1c1028 49%, #130a1c 50%, #1c1028 100%);
-  box-shadow: inset 0 1px 0 rgba(238, 242, 248, 0.08), 0 2px 6px rgba(6, 2, 10, 0.4);
-  border: 1px solid rgba(223, 213, 242, 0.18);
+  background: linear-gradient(180deg, #2b2522 0%, #241f1c 49%, #191513 50%, #211d1a 100%);
+  box-shadow: inset 0 1px 0 rgba(242, 232, 216, 0.08), 0 2px 4px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(230, 171, 60, 0.2);
 }
 
-.lavender-mist-rule {
-  height: 1px;
+.railway-rule {
+  height: 16px;
   width: 100%;
-  background: linear-gradient(90deg, rgba(223, 213, 242, 0.04) 0%, rgba(223, 213, 242, 0.32) 50%, rgba(223, 213, 242, 0.04) 100%);
+  background-image: url("/patterns/railway-track.svg");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.55;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.heritage-rule {
+  height: 32px;
+  width: 100%;
+  background-image: url("/patterns/heritage-border.svg");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.65;
 }

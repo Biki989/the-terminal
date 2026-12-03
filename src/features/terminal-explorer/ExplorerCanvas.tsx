@@ -151,15 +151,15 @@ function ExplorerSceneInner({
   };
 
   const selectedUnit = selectedUnitId ? unitMetaById.get(selectedUnitId) : null;
-  const sunEnergy = lighting === "day" ? 3.0 : lighting === "golden" ? 2.5 : 0.9;
-  const sunColor = lighting === "day" ? "#EEF2F8" : lighting === "golden" ? "#FFCD75" : "#C4B3E6";
-  const ambEnergy = lighting === "evening" ? 0.45 : 0.72;
+  const sunEnergy = lighting === "day" ? 3.2 : lighting === "golden" ? 2.6 : 0.7;
+  const sunColor = lighting === "day" ? "#FFF7E8" : lighting === "golden" ? "#FFCC85" : "#8992C4";
+  const ambEnergy = lighting === "evening" ? 0.38 : 0.72;
 
   return (
     <>
-      <color attach="background" args={[lighting === "evening" ? "#0E0614" : "#170D20"]} />
-      <ambientLight intensity={ambEnergy} color="#DFD5F2" />
-      <hemisphereLight args={["#E6DDF7", "#21132D", lighting === "evening" ? 0.5 : 0.78]} />
+      <color attach="background" args={[lighting === "evening" ? "#260908" : "#40100F"]} />
+      <ambientLight intensity={ambEnergy} color="#F7E5D4" />
+      <hemisphereLight args={["#FFE7CE", "#3A100D", lighting === "evening" ? 0.42 : 0.72]} />
       <directionalLight
         position={[24, 28, 22]}
         intensity={sunEnergy}
@@ -171,8 +171,8 @@ function ExplorerSceneInner({
         shadow-camera-top={26}
         shadow-camera-bottom={-26}
       />
-      <pointLight position={[0, 6.2, -10]} intensity={lighting === "evening" ? 26 : 12} distance={36} color="#F2A72C" />
-      <pointLight position={[0, 6.2, -22]} intensity={lighting === "evening" ? 26 : 12} distance={32} color="#DFD5F2" />
+      <pointLight position={[0, 6.2, -10]} intensity={lighting === "evening" ? 26 : 10} distance={36} color="#FFD28A" />
+      <pointLight position={[0, 6.2, -22]} intensity={lighting === "evening" ? 26 : 10} distance={32} color="#FFD28A" />
 
       <primitive object={scene} onClick={handlePointerClick} />
 
@@ -181,27 +181,27 @@ function ExplorerSceneInner({
         <group position={[selectedUnit.position[0], selectedUnit.position[1] + 1.5, selectedUnit.position[2]]}>
           <mesh>
             <boxGeometry args={[selectedUnit.size[0] + 0.35, 3.2, selectedUnit.size[2] + 0.35]} />
-            <meshBasicMaterial color="#F2A72C" wireframe />
+            <meshBasicMaterial color="#E6AB3C" wireframe />
           </mesh>
         </group>
       )}
 
       {/* Shortest Walkable Corridor Route in 3D */}
       {route?.found && route.waypoints.length >= 2 && (
-        <Line points={route.waypoints} color="#F2A72C" lineWidth={4} dashed dashScale={1.5} dashSize={0.5} gapSize={0.25} />
+        <Line points={route.waypoints} color="#E6AB3C" lineWidth={4} dashed dashScale={1.5} dashSize={0.5} gapSize={0.25} />
       )}
 
       {/* Facility Markers */}
       {showFacilities &&
         arch.facilities.map((fac) => (
           <Html key={fac.id} position={[fac.position[0], fac.position[1] + 2.4, fac.position[2]]} center distanceFactor={32}>
-            <div className="pointer-events-none whitespace-nowrap rounded-full border border-[#DFD5F2]/45 bg-[#140A1C]/92 px-2.5 py-0.5 font-mono text-[10px] text-[#EEF2F8] shadow-md">
+            <div className="pointer-events-none whitespace-nowrap border border-[#E6AB3C]/65 bg-[#211D1A]/90 px-2 py-0.5 font-mono text-[10px] text-[#E6AB3C] shadow-md">
               {fac.name.split(" (")[0]}
             </div>
           </Html>
         ))}
 
-      <ContactShadows frames={1} position={[0, -0.02, -11]} opacity={0.45} scale={64} blur={1.6} far={12} color="#0A040E" />
+      <ContactShadows frames={1} position={[0, -0.02, -11]} opacity={0.4} scale={64} blur={1.6} far={12} color="#160605" />
 
       <OrbitControls
         ref={controlsRef}

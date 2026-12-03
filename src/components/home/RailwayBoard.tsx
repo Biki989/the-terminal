@@ -32,18 +32,18 @@ export function RailwayBoard() {
   const visibleRows = filtered.slice(currentPage * pageSize, currentPage * pageSize + pageSize);
 
   return (
-    <section aria-labelledby="railway-board-heading" className="bg-[#170D20] py-16 text-[#EEF2F8] sm:py-24">
+    <section aria-labelledby="railway-board-heading" className="bg-[#211D1A] py-14 text-[#F2E8D8] sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-5 border-b border-[#EEF2F8]/12 pb-7 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#E6AB3C]/25 pb-7 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#DFD5F2]">
-              Concierge Concourse Index · 40 Illustrative Kitchens
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#E6AB3C]">
+              Concierge Departure Board · Illustrative Line-Up
             </p>
-            <h2 id="railway-board-heading" className="mt-2 font-serif text-3xl tracking-tight text-[#EEF2F8] sm:text-5xl">
+            <h2 id="railway-board-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
               Station Concourse Directory
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#AAB6CA]">
-              Search live concepts, units, and regional kitchens across the concourse.
+            <p className="mt-2 max-w-2xl text-sm text-[#F2E8D8]/75">
+              Search or filter all 40 illustrative kitchens and cafés across the concourse.
             </p>
           </div>
 
@@ -52,7 +52,7 @@ export function RailwayBoard() {
               Search outlet, unit, or cuisine
             </label>
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F2A72C]" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#E6AB3C]" aria-hidden="true" />
               <input
                 id="board-search"
                 type="search"
@@ -62,12 +62,12 @@ export function RailwayBoard() {
                   setPage(0);
                 }}
                 placeholder="Search Subway, chai, A07..."
-                className="min-h-[44px] w-full rounded-full border border-[#EEF2F8]/18 bg-[#21132D] pl-10 pr-4 font-mono text-xs text-[#EEF2F8] placeholder:text-[#AAB6CA]/65 focus:border-[#F2A72C] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E6AB3C]/35 bg-[#171412] pl-10 pr-3 font-mono text-xs text-[#F2E8D8] placeholder:text-[#F2E8D8]/45 focus:border-[#E6AB3C] focus:outline-none"
               />
             </div>
 
             <div className="relative flex w-full items-center sm:w-auto">
-              <Filter className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[#DFD5F2]" aria-hidden="true" />
+              <Filter className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[#E6AB3C]" aria-hidden="true" />
               <label htmlFor="board-cuisine" className="sr-only">
                 Filter by cuisine
               </label>
@@ -78,7 +78,7 @@ export function RailwayBoard() {
                   setCuisineFilter(e.target.value as "All" | CuisineCategory);
                   setPage(0);
                 }}
-                className="min-h-[44px] w-full cursor-pointer rounded-full border border-[#EEF2F8]/18 bg-[#21132D] pl-9 pr-5 font-mono text-xs text-[#EEF2F8] focus:border-[#F2A72C] focus:outline-none sm:w-auto"
+                className="min-h-[44px] w-full cursor-pointer rounded-xl border border-[#E6AB3C]/35 bg-[#171412] pl-9 pr-4 font-mono text-xs text-[#F2E8D8] focus:border-[#E6AB3C] focus:outline-none sm:w-auto"
               >
                 <option value="All">All Cuisines (40)</option>
                 {CUISINE_CATEGORIES.map((c) => (
@@ -91,19 +91,19 @@ export function RailwayBoard() {
           </div>
         </div>
 
-        {/* Column Header */}
-        <div className="mt-6 hidden grid-cols-12 gap-3 px-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#DFD5F2]/80 md:grid">
+        {/* Column Header (Desktop/Tablet) */}
+        <div className="mt-6 hidden grid-cols-12 gap-3 px-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E6AB3C]/80 md:grid">
           <span className="col-span-2">Unit</span>
-          <span className="col-span-4">Studio Identity</span>
+          <span className="col-span-4">Outlet Identity</span>
           <span className="col-span-3">Cuisine</span>
           <span className="col-span-2">Concourse Zone</span>
           <span className="col-span-1 text-right">Go</span>
         </div>
 
-        {/* Departure Rows */}
+        {/* Split-flap rows (compact mobile card layout + desktop table layout) */}
         <div className="mt-3 space-y-2.5" role="region" aria-live="polite" aria-label="Station directory results">
           {visibleRows.length === 0 ? (
-            <div className="rounded-2xl border border-[#EEF2F8]/12 bg-[#21132D] p-8 text-center font-mono text-sm text-[#AAB6CA]">
+            <div className="rounded-xl border border-[#F2E8D8]/15 bg-[#171412] p-8 text-center font-mono text-sm text-[#F2E8D8]/75">
               No outlets match &ldquo;{query}&rdquo;.{" "}
               <button
                 type="button"
@@ -111,9 +111,9 @@ export function RailwayBoard() {
                   setQuery("");
                   setCuisineFilter("All");
                 }}
-                className="cursor-pointer text-[#F2A72C] underline"
+                className="cursor-pointer text-[#E6AB3C] underline"
               >
-                Reset filters
+                Reset board filters
               </button>
             </div>
           ) : (
@@ -121,40 +121,40 @@ export function RailwayBoard() {
               <Link
                 key={outlet.unitId}
                 href={`/outlets/${outlet.slug}`}
-                style={reducedMotion ? undefined : { transitionDelay: `${idx * 16}ms` }}
-                className="group grid grid-cols-12 items-center gap-2 rounded-2xl border border-[#EEF2F8]/10 bg-[#21132D]/75 px-3 py-3 transition duration-150 hover:border-[#F2A72C]/65 hover:bg-[#291738] active:scale-[0.99] md:gap-3"
+                style={reducedMotion ? undefined : { transitionDelay: `${idx * 18}ms` }}
+                className="group grid grid-cols-12 items-center gap-2 rounded-xl border border-[#E6AB3C]/20 bg-[#181513] px-3 py-3 transition duration-150 hover:border-[#E6AB3C] hover:bg-[#2a1a18] active:scale-[0.99] md:gap-3"
               >
                 <div className="col-span-10 flex items-center gap-2 md:col-span-2">
-                  <span className="split-flap-cell inline-flex min-w-[3.2rem] justify-center rounded-lg px-2 py-1 font-mono text-xs font-bold tabular-nums tracking-widest text-[#F2A72C]">
+                  <span className="split-flap-cell inline-flex min-w-[3.2rem] justify-center rounded-md px-2 py-1 font-mono text-xs font-bold tabular-nums tracking-widest text-[#E6AB3C]">
                     {outlet.unitId}
                   </span>
                   {outlet.isIndependentConcept && (
-                    <span className="rounded-full border border-[#DFD5F2]/35 bg-[#DFD5F2]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#DFD5F2]">
+                    <span className="rounded-md border border-[#C45C43]/50 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#C45C43]">
                       Original
                     </span>
                   )}
-                  <span className="truncate font-mono text-[11px] text-[#AAB6CA] md:hidden">
+                  <span className="truncate font-mono text-[11px] text-[#F2E8D8]/65 md:hidden">
                     {outlet.cuisine}
                   </span>
                 </div>
 
                 <div className="col-span-2 flex justify-end md:col-span-1 md:order-last">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EEF2F8]/18 text-[#EEF2F8] transition group-hover:border-[#F2A72C] group-hover:bg-[#F2A72C] group-hover:text-[#140A1C]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6AB3C]/35 text-[#E6AB3C] transition group-hover:bg-[#E6AB3C] group-hover:text-[#211D1A]">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="col-span-12 md:col-span-4">
-                  <span className="split-flap-cell inline-block w-full truncate rounded-lg px-3 py-1.5 font-mono text-sm font-semibold tracking-wide text-[#EEF2F8] group-hover:text-[#F2A72C]">
+                  <span className="split-flap-cell inline-block w-full truncate rounded-lg px-2.5 py-1.5 font-mono text-sm font-semibold tracking-wide text-[#F2E8D8] group-hover:text-[#E6AB3C]">
                     {outlet.name.toUpperCase()}
                   </span>
                 </div>
 
                 <div className="hidden md:col-span-3 md:block">
-                  <span className="font-mono text-xs text-[#DFD5F2]/85">{outlet.cuisine}</span>
+                  <span className="font-mono text-xs text-[#F2E8D8]/75">{outlet.cuisine}</span>
                 </div>
 
-                <div className="col-span-12 font-mono text-[11px] text-[#AAB6CA] md:col-span-2">
+                <div className="col-span-12 flex items-center justify-between font-mono text-[11px] text-[#F2E8D8]/60 md:col-span-2 md:block">
                   <span>{outlet.zone}</span>
                 </div>
               </Link>
@@ -162,9 +162,9 @@ export function RailwayBoard() {
           )}
         </div>
 
-        {/* Pagination & Full Directory CTA */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#EEF2F8]/10 pt-5">
-          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#AAB6CA]">
+        {/* Pagination & Full Directory Link */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#F2E8D8]/12 pt-5">
+          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#F2E8D8]/70">
             <span>
               {filtered.length === 0 ? 0 : currentPage * pageSize + 1}–
               {Math.min((currentPage + 1) * pageSize, filtered.length)} of {filtered.length}
@@ -175,7 +175,7 @@ export function RailwayBoard() {
                   type="button"
                   disabled={currentPage === 0}
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
-                  className="min-h-[38px] cursor-pointer rounded-full border border-[#EEF2F8]/20 px-3.5 py-1 transition hover:border-[#F2A72C] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-[38px] cursor-pointer rounded-lg border border-[#F2E8D8]/25 px-3 py-1 transition hover:border-[#E6AB3C] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Prev
                 </button>
@@ -183,7 +183,7 @@ export function RailwayBoard() {
                   type="button"
                   disabled={currentPage >= pageCount - 1}
                   onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-                  className="min-h-[38px] cursor-pointer rounded-full border border-[#EEF2F8]/20 px-3.5 py-1 transition hover:border-[#F2A72C] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-[38px] cursor-pointer rounded-lg border border-[#F2E8D8]/25 px-3 py-1 transition hover:border-[#E6AB3C] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -193,9 +193,9 @@ export function RailwayBoard() {
 
           <Link
             href="/outlets"
-            className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#F2A72C] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2A72C] transition hover:bg-[#F2A72C] hover:text-[#140A1C] sm:w-auto"
+            className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E6AB3C] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#E6AB3C] transition hover:bg-[#E6AB3C] hover:text-[#211D1A] sm:w-auto"
           >
-            View All 40 Outlets
+            View All 40 Outlets & Map
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

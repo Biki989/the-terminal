@@ -86,7 +86,7 @@ export const COMMERCIAL_UNITS: CommercialUnit[] = vacantUnits.map((unit, idx) =>
     recommendedUse: spec.recommendedUse,
     utilitySpecs: spec.utilitySpecs,
     frontageM: spec.frontageM,
-    image: "/media/architecture/terminal-aubergine-atrium.jpg",
+    image: "/media/architecture/vacant-unit-showcase.png",
     position: unit.position as [number, number, number],
     nodeId: unit.nodeId,
     cameraPosition: unit.cameraPosition as [number, number, number],

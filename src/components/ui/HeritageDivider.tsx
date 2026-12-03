@@ -7,8 +7,7 @@ export function HeritageDivider({ variant = "railway", className = "" }: Heritag
   return (
     <div
       aria-hidden="true"
-      data-variant={variant}
-      className={`lavender-mist-rule ${className}`}
+      className={`${variant === "railway" ? "railway-rule" : "heritage-rule"} ${className}`}
     />
   );
 }

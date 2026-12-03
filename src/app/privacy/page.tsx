@@ -7,13 +7,13 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-[#F2EDF9] py-16 text-[#140A1C] sm:py-24">
+    <div className="bg-[#F2E8D8] py-16 text-[#211D1A] sm:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#532B78]">
+        <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#761E1A]">
           Legal & Data Transparency
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight">Privacy & Demonstration Notice</h1>
-        <div className="mt-8 space-y-5 text-sm leading-relaxed text-[#3D2B4F]">
+        <div className="mt-8 space-y-5 text-sm leading-relaxed text-[#4E423B]">
           <p>
             THE TERMINAL website is an interactive architectural and commercial showcase concept. All visitor directories, illustrative brand listings, capacities (40+ outlets, 250 seats, 24×7 operation), and cultural event schedules are conceptual until formal confirmation.
           </p>

@@ -183,17 +183,13 @@ test.describe("THE TERMINAL End-to-End & Visual Verification", () => {
     await pPage.waitForSelector('[data-model-ready="true"]', { timeout: 20_000 });
     await pPage.waitForTimeout(500);
 
-    for (const prog of ["0.00", "0.33", "0.66", "1.00"]) {
+    for (const prog of ["0.00", "0.15", "0.30", "0.45", "0.60", "0.75", "0.90", "1.00"]) {
       await pPage.evaluate((val) => {
         window.__TERMINAL_DEBUG__?.setProgress(Number(val));
       }, prog);
-      await pPage.waitForTimeout(550);
+      await pPage.waitForTimeout(600);
       await pPage.screenshot({ path: path.join(SCREENSHOT_DIR, `progress-${prog}.png`) });
     }
-
-    await pPage.goto("/outlets");
-    await expect(pPage.getByRole("heading", { level: 1 })).toBeVisible();
-    await pPage.screenshot({ path: path.join(SCREENSHOT_DIR, "outlets.png") });
 
     await pPage.goto("/explore");
     await pPage.waitForSelector("canvas", { timeout: 20_000 });

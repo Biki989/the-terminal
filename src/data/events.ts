@@ -42,7 +42,7 @@ export const TERMINAL_EVENTS: TerminalEvent[] = [
       "Guests conclude at Platform Nine Roasters for a single-estate Upper Assam sunset tasting.",
     ],
     highlights: ["Front elevation & lantern lighting ceremony", "Timber truss craftsmanship showcase", "Complimentary Assam leaf tea flight (concept)"],
-    image: "/media/lifestyle/terminal-night-lounge.jpg",
+    image: "/media/architecture/pavilion-twilight.png",
     isIllustrative: true,
   },
   {
