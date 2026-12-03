@@ -151,8 +151,8 @@ test.describe("THE TERMINAL End-to-End & Visual Verification", () => {
         document.querySelectorAll("section h1, section p, section button").forEach((el) => {
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;
-          // Ignore elements inside horizontal-scrollable pill bars
-          if (el.closest('[role="group"]')) return;
+          // Ignore elements inside intentional horizontal snap rails / pill toolbars
+          if (el.closest('[role="group"], [role="tablist"], .snap-x')) return;
           if (rect.right > vw + 2 || rect.left < -2) {
             clipped.push(`${el.tagName}:${(el.textContent || "").slice(0, 32)} right=${Math.round(rect.right)} vw=${vw}`);
           }
@@ -165,6 +165,7 @@ test.describe("THE TERMINAL End-to-End & Visual Verification", () => {
       await p.screenshot({ path: path.join(SCREENSHOT_DIR, `home-${vp.name}.png`) });
 
       if (vp.width === 390) {
+        await expect(p.getByRole("navigation", { name: "Mobile Quick Dock" })).toBeVisible();
         const menuBtn = p.getByRole("button", { name: /Open navigation menu/i });
         await menuBtn.click();
         await expect(p.getByRole("navigation", { name: "Mobile Navigation" })).toBeVisible();

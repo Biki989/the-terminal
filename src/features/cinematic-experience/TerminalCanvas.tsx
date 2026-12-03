@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Html, OrbitControls, useGLTF } from "@react-three/drei";
+import { Html, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { evaluateJourneyState } from "./JourneyTimeline";
@@ -78,8 +78,9 @@ function TerminalModelRig({
   const tmpColorEve = useMemo(() => new THREE.Color("#FFAA5C"), []);
   const tmpSunColor = useMemo(() => new THREE.Color(), []);
   const prevProgressRef = useRef<number>(-1);
+  const prevRevealRef = useRef<number>(-1);
+  const prevEveRef = useRef<number>(-1);
   const interiorMidLightRef = useRef<THREE.PointLight>(null);
-  const interiorRearLightRef = useRef<THREE.PointLight>(null);
   const onModelReadyRef = useRef(onModelReady);
 
   useEffect(() => {
@@ -109,8 +110,14 @@ function TerminalModelRig({
     scene.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        // Skip dynamic shadows on mobile GPUs and high-count micro-trim to maintain 60fps
+        const isMicroDetail =
+          mesh.name.includes("Plinth_Flute") ||
+          mesh.name.includes("Window_") ||
+          mesh.name.includes("seat_") ||
+          mesh.name.includes("Roof_Rib");
+        mesh.castShadow = !isMobile && !isMicroDetail;
+        mesh.receiveShadow = !isMobile;
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         for (const m of mats) {
           if (m && (m as THREE.MeshStandardMaterial).isMeshStandardMaterial) {
@@ -174,42 +181,51 @@ function TerminalModelRig({
     }
 
     if (refs) {
-      applyMaterialReveal(refs.baseMaterialProps, evalState.materialReveal);
+      if (Math.abs(evalState.materialReveal - prevRevealRef.current) > 0.01) {
+        prevRevealRef.current = evalState.materialReveal;
+        applyMaterialReveal(refs.baseMaterialProps, evalState.materialReveal);
+      }
 
       const doorRad = THREE.MathUtils.degToRad(84 * evalState.doorOpen);
-      if (refs.doorLeft) refs.doorLeft.rotation.y = doorRad;
-      if (refs.doorRight) refs.doorRight.rotation.y = -doorRad;
+      if (refs.doorLeft && Math.abs(refs.doorLeft.rotation.y - doorRad) > 0.001) {
+        refs.doorLeft.rotation.y = doorRad;
+      }
+      if (refs.doorRight && Math.abs(refs.doorRight.rotation.y - -doorRad) > 0.001) {
+        refs.doorRight.rotation.y = -doorRad;
+      }
 
       if (refs.mainRoof) {
         const targetLift = sceneMode === "FREE_INSPECTION" ? 0 : evalState.cutawayLift * 12.5;
-        refs.mainRoof.position.y = THREE.MathUtils.lerp(
-          refs.mainRoof.position.y,
-          refs.roofOrigY + targetLift,
-          isJump ? 1.0 : 1 - Math.exp(-8 * dt)
-        );
+        const targetY = refs.roofOrigY + targetLift;
+        if (Math.abs(refs.mainRoof.position.y - targetY) > 0.005) {
+          refs.mainRoof.position.y = THREE.MathUtils.lerp(
+            refs.mainRoof.position.y,
+            targetY,
+            isJump ? 1.0 : 1 - Math.exp(-8 * dt)
+          );
+        }
       }
 
       const eve = sceneMode === "FREE_INSPECTION" ? 0.55 : evalState.eveningBlend;
-      applyLanternEmissive(refs.lanternMats, eve);
+      if (Math.abs(eve - prevEveRef.current) > 0.01) {
+        prevEveRef.current = eve;
+        applyLanternEmissive(refs.lanternMats, eve);
+        if (sunRef.current) {
+          sunRef.current.intensity = THREE.MathUtils.lerp(3.2, 1.35, eve);
+          tmpSunColor.lerpColors(tmpColorDay, tmpColorEve, eve);
+          sunRef.current.color.copy(tmpSunColor);
+        }
+        if (fillRef.current) {
+          fillRef.current.intensity = THREE.MathUtils.lerp(0.85, 0.42, eve);
+        }
+        const lanternIntensity = THREE.MathUtils.lerp(1.2, 22.0, eve);
+        if (lanternLeftLightRef.current) lanternLeftLightRef.current.intensity = lanternIntensity;
+        if (lanternRightLightRef.current) lanternRightLightRef.current.intensity = lanternIntensity;
+        const hallGlow = THREE.MathUtils.lerp(10.0, 32.0, eve);
+        if (interiorLightRef.current) interiorLightRef.current.intensity = hallGlow;
+        if (interiorMidLightRef.current) interiorMidLightRef.current.intensity = hallGlow * 1.15;
+      }
     }
-
-    // 5. Day -> Golden Hour -> Evening lighting transition (Phase E)
-    const eve = sceneMode === "FREE_INSPECTION" ? 0.55 : evalState.eveningBlend;
-    if (sunRef.current) {
-      sunRef.current.intensity = THREE.MathUtils.lerp(3.2, 1.35, eve);
-      tmpSunColor.lerpColors(tmpColorDay, tmpColorEve, eve);
-      sunRef.current.color.copy(tmpSunColor);
-    }
-    if (fillRef.current) {
-      fillRef.current.intensity = THREE.MathUtils.lerp(0.75, 0.35, eve);
-    }
-    const lanternIntensity = THREE.MathUtils.lerp(1.2, 24.0, eve);
-    if (lanternLeftLightRef.current) lanternLeftLightRef.current.intensity = lanternIntensity;
-    if (lanternRightLightRef.current) lanternRightLightRef.current.intensity = lanternIntensity;
-    const hallGlow = THREE.MathUtils.lerp(8.0, 32.0, eve);
-    if (interiorLightRef.current) interiorLightRef.current.intensity = hallGlow;
-    if (interiorMidLightRef.current) interiorMidLightRef.current.intensity = hallGlow * 1.15;
-    if (interiorRearLightRef.current) interiorRearLightRef.current.intensity = hallGlow * 1.1;
 
     // 6. Camera rig (ONLY active outside FREE_INSPECTION so OrbitControls never fights)
     if (sceneMode !== "FREE_INSPECTION") {
@@ -217,9 +233,11 @@ function TerminalModelRig({
       tmpPos.set(...evalState.cameraPos);
       tmpTarget.set(...evalState.cameraTarget);
       const damp = evalState.progress < 0.45 ? 1.0 : dampFast;
-      cam.position.lerp(tmpPos, damp);
-      cam.lookAt(tmpTarget);
-      if (cam.isPerspectiveCamera && Math.abs(cam.fov - evalState.cameraFov) > 0.02) {
+      if (cam.position.distanceToSquared(tmpPos) > 0.0004 || isJump) {
+        cam.position.lerp(tmpPos, damp);
+        cam.lookAt(tmpTarget);
+      }
+      if (cam.isPerspectiveCamera && Math.abs(cam.fov - evalState.cameraFov) > 0.03) {
         cam.fov = THREE.MathUtils.lerp(cam.fov, evalState.cameraFov, damp);
         cam.updateProjectionMatrix();
       }
@@ -228,14 +246,15 @@ function TerminalModelRig({
 
   return (
     <>
-      <ambientLight ref={fillRef} intensity={0.75} color="#F7E5D4" />
+      <ambientLight ref={fillRef} intensity={0.85} color="#F7E5D4" />
+      <hemisphereLight args={["#FFE6CB", "#3D120F", 0.72]} />
       <directionalLight
         ref={sunRef}
         position={[22, 24, 24]}
         intensity={3.0}
         color="#FFF2DC"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
+        castShadow={!isMobile}
+        shadow-mapSize={[512, 512]}
         shadow-camera-near={5}
         shadow-camera-far={95}
         shadow-camera-left={-22}
@@ -244,20 +263,15 @@ function TerminalModelRig({
         shadow-camera-bottom={-10}
         shadow-bias={-0.0005}
       />
-      <directionalLight position={[-18, 12, -16]} intensity={0.8} color="#C45C43" />
+      <directionalLight position={[-18, 12, -16]} intensity={0.9} color="#C45C43" />
       <pointLight ref={lanternLeftLightRef} position={[-12.85, 5.8, 7.1]} color="#FFBB55" intensity={3} distance={14} decay={2} />
       <pointLight ref={lanternRightLightRef} position={[12.85, 5.8, 7.1]} color="#FFBB55" intensity={3} distance={14} decay={2} />
-      <pointLight ref={interiorLightRef} position={[0, 4.8, 1.5]} color="#FFD088" intensity={8} distance={24} decay={1.6} />
-      <pointLight ref={interiorMidLightRef} position={[0, 5.8, -8.5]} color="#FFD28A" intensity={10} distance={28} decay={1.5} />
-      <pointLight ref={interiorRearLightRef} position={[0, 5.8, -20.5]} color="#FFD28A" intensity={10} distance={28} decay={1.5} />
-
-      <Environment preset="sunset" environmentIntensity={0.35} />
+      <pointLight ref={interiorLightRef} position={[0, 4.8, 1.5]} color="#FFD088" intensity={10} distance={26} decay={1.5} />
+      <pointLight ref={interiorMidLightRef} position={[0, 5.8, -11.5]} color="#FFD28A" intensity={12} distance={34} decay={1.4} />
 
       <group ref={rootGroupRef}>
         <primitive object={scene} />
       </group>
-
-      <ContactShadows position={[0, -0.02, 0]} opacity={0.42} scale={48} blur={1.8} far={12} color="#210807" />
 
       {sceneMode === "FREE_INSPECTION" &&
         ARCHITECTURAL_HOTSPOTS.map((spot) => {
@@ -307,6 +321,7 @@ interface TerminalCanvasProps {
   sceneMode: SceneMode;
   isMobile: boolean;
   orbitResetToken: number;
+  active?: boolean;
   onWebglError?: () => void;
   onModelReady?: () => void;
 }
@@ -316,6 +331,7 @@ export function TerminalCanvas({
   sceneMode,
   isMobile,
   orbitResetToken,
+  active = true,
   onWebglError,
   onModelReady,
 }: TerminalCanvasProps) {
@@ -336,15 +352,16 @@ export function TerminalCanvas({
 
   return (
     <Canvas
-      shadows="percentage"
-      dpr={isMobile ? [1, 1.5] : [1, 2]}
-      camera={{ position: [0, 5.27, isMobile ? 84 : 68.5], fov: isMobile ? 15.8 : 14.78, near: 0.5, far: 250 }}
+      frameloop={active ? "always" : "never"}
+      shadows={!isMobile}
+      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+      camera={{ position: [0, 5.27, isMobile ? 84 : 68.5], fov: isMobile ? 15.8 : 14.78, near: 0.5, far: 220 }}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.06,
-        powerPreference: "high-performance",
+        toneMappingExposure: 1.08,
+        powerPreference: isMobile ? "default" : "high-performance",
       }}
       onCreated={({ gl }) => {
         gl.domElement.setAttribute("role", "img");
@@ -358,7 +375,7 @@ export function TerminalCanvas({
           onWebglError?.();
         });
       }}
-      className={sceneMode === "FREE_INSPECTION" ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}
+      className={sceneMode === "FREE_INSPECTION" ? "cursor-grab touch-none active:cursor-grabbing" : "pointer-events-none"}
     >
       <Suspense fallback={null}>
         <TerminalModelRig

@@ -151,14 +151,14 @@ export function TerminalExplorer() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto pb-0.5 lg:w-auto lg:flex-wrap lg:overflow-visible lg:pb-0">
             {/* 2D / 3D Switch */}
-            <div className="flex border border-[#E6AB3C]/40 bg-[#211D1A]">
+            <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#E6AB3C]/40 bg-[#211D1A]">
               <button
                 type="button"
                 onClick={() => setRenderMode("3d")}
                 aria-pressed={renderMode === "3d"}
-                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase ${
+                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase transition ${
                   renderMode === "3d" ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]"
                 }`}
               >
@@ -169,7 +169,7 @@ export function TerminalExplorer() {
                 type="button"
                 onClick={() => setRenderMode("2d")}
                 aria-pressed={renderMode === "2d"}
-                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase ${
+                className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-xs uppercase transition ${
                   renderMode === "2d" ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]"
                 }`}
               >
@@ -180,7 +180,7 @@ export function TerminalExplorer() {
 
             {/* Architectural View Modes */}
             {renderMode === "3d" && (
-              <div className="flex flex-wrap border border-[#F2E8D8]/20 bg-[#211D1A]">
+              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#F2E8D8]/20 bg-[#211D1A]">
                 {(
                   [
                     { id: "exterior", label: "Exterior", icon: Box },
@@ -197,7 +197,7 @@ export function TerminalExplorer() {
                       type="button"
                       onClick={() => setExplorerViewMode(mode.id)}
                       aria-pressed={active}
-                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-3 font-mono text-[11px] uppercase transition ${
+                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 whitespace-nowrap px-3 font-mono text-[11px] uppercase transition ${
                         active ? "bg-[#761E1A] text-[#E6AB3C]" : "text-[#F2E8D8]/80 hover:text-[#E6AB3C]"
                       }`}
                     >
@@ -211,7 +211,7 @@ export function TerminalExplorer() {
 
             {/* Lighting Presets */}
             {renderMode === "3d" && (
-              <div className="flex border border-[#F2E8D8]/20 bg-[#211D1A]" aria-label="Lighting Atmosphere">
+              <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#F2E8D8]/20 bg-[#211D1A]" aria-label="Lighting Atmosphere">
                 {(
                   [
                     { id: "day", label: "Day", icon: Sun },
@@ -227,7 +227,7 @@ export function TerminalExplorer() {
                       onClick={() => setLightingPreset(lp.id)}
                       aria-label={`${lp.label} lighting`}
                       aria-pressed={lightingPreset === lp.id}
-                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1 px-2.5 font-mono text-[11px] uppercase ${
+                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1 px-2.5 font-mono text-[11px] uppercase transition ${
                         lightingPreset === lp.id ? "bg-[#E6AB3C] font-bold text-[#211D1A]" : "text-[#F2E8D8]/75"
                       }`}
                     >
@@ -246,7 +246,7 @@ export function TerminalExplorer() {
                 setExplorerViewMode("exterior");
                 setCameraResetToken((t) => t + 1);
               }}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 border border-[#F2E8D8]/25 px-3 font-mono text-xs uppercase hover:border-[#E6AB3C]"
+              className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#F2E8D8]/25 px-3 font-mono text-xs uppercase transition hover:border-[#E6AB3C]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Camera
@@ -256,7 +256,7 @@ export function TerminalExplorer() {
               type="button"
               onClick={toggleFullscreen}
               aria-label="Toggle fullscreen explorer"
-              className="hidden min-h-[38px] cursor-pointer items-center border border-[#F2E8D8]/25 px-2.5 text-[#F2E8D8] hover:border-[#E6AB3C] sm:inline-flex"
+              className="hidden min-h-[38px] shrink-0 cursor-pointer items-center rounded-xl border border-[#F2E8D8]/25 px-2.5 text-[#F2E8D8] transition hover:border-[#E6AB3C] sm:inline-flex"
             >
               <Maximize2 className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -267,7 +267,7 @@ export function TerminalExplorer() {
       {/* Main Split Workspace: Viewport + Sidebar / Bottom Sheet */}
       <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
         {/* Left/Top Viewport */}
-        <div className="relative h-[58dvh] min-h-[400px] border-b border-[#F2E8D8]/15 lg:col-span-8 lg:h-[calc(100dvh-9.5rem)] lg:border-b-0 lg:border-r">
+        <div className="relative h-[46dvh] min-h-[310px] border-b border-[#F2E8D8]/15 lg:col-span-8 lg:h-[calc(100dvh-9.5rem)] lg:border-b-0 lg:border-r">
           {renderMode === "3d" ? (
             <ExplorerCanvas
               viewMode={explorerViewMode}
@@ -295,7 +295,7 @@ export function TerminalExplorer() {
 
           {/* Selected Unit Floating Card (Desktop & Mobile overlay) */}
           {(selectedOutlet || selectedVacant) && (
-            <div className="absolute bottom-3 left-3 right-3 z-20 border border-[#E6AB3C]/55 bg-[#211D1A]/95 p-4 shadow-2xl backdrop-blur-md sm:left-4 sm:right-auto sm:w-96">
+            <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl border border-[#E6AB3C]/55 bg-[#211D1A]/95 p-4 shadow-2xl backdrop-blur-md sm:left-4 sm:right-auto sm:w-96">
               {selectedOutlet ? (
                 <>
                   <div className="flex items-start justify-between gap-2">

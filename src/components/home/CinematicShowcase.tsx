@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, Pause, Film } from "lucide-react";
 import { useTerminalStore } from "@/stores/useTerminalStore";
 
@@ -51,11 +51,34 @@ const SEQUENCES: SequenceItem[] = [
 export function CinematicShowcase() {
   const [activeId, setActiveId] = useState<string>("arrival");
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const [videoMissing, setVideoMissing] = useState<Record<string, boolean>>({});
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useTerminalStore((s) => s.reducedMotion);
 
   const active = SEQUENCES.find((s) => s.id === activeId) ?? SEQUENCES[0];
+
+  // Play video only when visible in viewport to prevent offscreen mobile video decode lag
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        const v = videoRef.current;
+        if (!v) return;
+        if (!entry.isIntersecting) {
+          v.pause();
+        } else if (!paused && !reducedMotion) {
+          v.play().catch(() => {});
+        }
+      },
+      { threshold: 0.15 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [paused, reducedMotion]);
 
   const togglePlayback = () => {
     const v = videoRef.current;
@@ -70,22 +93,32 @@ export function CinematicShowcase() {
   };
 
   return (
-    <section aria-labelledby="cinematic-heading" className="bg-[#40100F] py-16 text-[#F2E8D8] sm:py-24">
+    <section
+      ref={sectionRef}
+      aria-labelledby="cinematic-heading"
+      className="bg-[#40100F] py-12 text-[#F2E8D8] sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-[#E6AB3C]">
-              <Film className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Editorial lead + tabs (below video on mobile, left column on desktop) */}
+          <div className="order-2 min-w-0 lg:order-1 lg:col-span-5">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E6AB3C]">
+              <Film className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Single-Model Architectural Cinematography
             </p>
-            <h2 id="cinematic-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 id="cinematic-heading" className="mt-2.5 text-2xl font-bold tracking-tight sm:text-4xl">
               From dawn arrival to midnight atrium.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#F2E8D8]/80 sm:text-base">
-              Rendered directly from the same procedural Blender architectural model powering our real-time WebGL experience. Switch sequences to preview exterior arrivals, portal reveals, and dusk illumination.
+            <p className="mt-2.5 text-sm leading-relaxed text-[#F2E8D8]/80 sm:text-base">
+              Rendered directly from the same procedural Blender model powering the interactive 3D showcase. Tap sequences below to inspect key moments.
             </p>
 
-            <div className="mt-6 space-y-2.5" role="tablist" aria-label="Cinematic Architectural Sequences">
+            {/* Horizontal scrollable pills on phone, vertical stack on desktop */}
+            <div
+              className="no-scrollbar mt-5 flex gap-2.5 overflow-x-auto pb-1 lg:mt-6 lg:block lg:space-y-2.5 lg:overflow-visible"
+              role="tablist"
+              aria-label="Cinematic Architectural Sequences"
+            >
               {SEQUENCES.map((seq) => {
                 const selected = seq.id === active.id;
                 return (
@@ -98,46 +131,51 @@ export function CinematicShowcase() {
                       setActiveId(seq.id);
                       setPaused(false);
                     }}
-                    className={`w-full cursor-pointer border p-4 text-left transition ${
+                    className={`w-[72vw] max-w-[260px] shrink-0 cursor-pointer rounded-xl border p-3.5 text-left transition duration-150 active:scale-[0.98] lg:w-full lg:max-w-none lg:p-4 ${
                       selected
-                        ? "border-[#E6AB3C] bg-[#761E1A]"
-                        : "border-[#F2E8D8]/15 bg-[#2A0B0A]/60 hover:border-[#E6AB3C]/50"
+                        ? "border-[#E6AB3C] bg-[#761E1A] shadow-md"
+                        : "border-[#F2E8D8]/14 bg-[#2A0B0A]/65 hover:border-[#E6AB3C]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E6AB3C]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E6AB3C]">
                         {seq.code}
                       </span>
                       {selected && (
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#F2E8D8]/75">
-                          Active Sequence
+                        <span className="rounded-full bg-[#E6AB3C]/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#E6AB3C]">
+                          Active
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-base font-semibold">{seq.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#F2E8D8]/75">{seq.subtitle}</p>
+                    <p className="mt-1 text-sm font-semibold sm:text-base">{seq.title}</p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F2E8D8]/75">
+                      {seq.subtitle}
+                    </p>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="relative aspect-video overflow-hidden border border-[#E6AB3C]/30 bg-[#211D1A] shadow-2xl">
+          {/* Video stage first on mobile */}
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-7">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#E6AB3C]/30 bg-[#211D1A] shadow-2xl">
               {reducedMotion || videoMissing[active.id] ? (
                 <img
                   src={videoMissing[active.id] ? active.fallbackStill : active.poster}
                   alt={active.title}
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               ) : (
                 <video
                   ref={videoRef}
                   key={active.id}
-                  autoPlay
+                  autoPlay={inView && !paused}
                   loop
                   muted
                   playsInline
+                  preload="metadata"
                   poster={active.poster}
                   onError={() => setVideoMissing((m) => ({ ...m, [active.id]: true }))}
                   className="h-full w-full object-cover"
@@ -147,19 +185,19 @@ export function CinematicShowcase() {
                 </video>
               )}
 
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#211D1A]/90 via-[#211D1A]/45 to-transparent px-4 py-3">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E6AB3C]">
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#211D1A]/92 via-[#211D1A]/50 to-transparent px-4 py-3">
+                <div className="min-w-0 pr-2">
+                  <span className="block truncate font-mono text-[10px] uppercase tracking-[0.2em] text-[#E6AB3C]">
                     {active.code} · BLENDER 5.3 ARCHITECTURAL STUDY
                   </span>
-                  <p className="text-sm font-medium text-[#F2E8D8]">{active.title}</p>
+                  <p className="truncate text-sm font-medium text-[#F2E8D8]">{active.title}</p>
                 </div>
                 {!reducedMotion && !videoMissing[active.id] && (
                   <button
                     type="button"
                     onClick={togglePlayback}
                     aria-label={paused ? "Play cinematic video" : "Pause cinematic video"}
-                    className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center border border-[#E6AB3C]/60 bg-[#211D1A]/85 px-3 font-mono text-xs text-[#E6AB3C] hover:bg-[#E6AB3C] hover:text-[#211D1A]"
+                    className="inline-flex min-h-[40px] min-w-[40px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#E6AB3C]/60 bg-[#211D1A]/85 px-3 font-mono text-xs text-[#E6AB3C] transition hover:bg-[#E6AB3C] hover:text-[#211D1A] active:scale-95"
                   >
                     {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
                   </button>

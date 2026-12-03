@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { ContactShadows, Environment, Html, Line, OrbitControls, useGLTF } from "@react-three/drei";
+import { ContactShadows, Html, Line, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import arch from "@/data/architecture.json";
@@ -52,7 +52,12 @@ function ExplorerSceneInner({
 
     scene.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
-        obj.castShadow = true;
+        const micro =
+          obj.name.includes("Plinth_Flute") ||
+          obj.name.includes("Window_") ||
+          obj.name.includes("seat_") ||
+          obj.name.includes("Roof_Rib");
+        obj.castShadow = !micro;
         obj.receiveShadow = true;
       }
     });
@@ -154,12 +159,13 @@ function ExplorerSceneInner({
     <>
       <color attach="background" args={[lighting === "evening" ? "#260908" : "#40100F"]} />
       <ambientLight intensity={ambEnergy} color="#F7E5D4" />
+      <hemisphereLight args={["#FFE7CE", "#3A100D", lighting === "evening" ? 0.42 : 0.72]} />
       <directionalLight
         position={[24, 28, 22]}
         intensity={sunEnergy}
         color={sunColor}
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-camera-left={-26}
         shadow-camera-right={26}
         shadow-camera-top={26}
@@ -167,8 +173,6 @@ function ExplorerSceneInner({
       />
       <pointLight position={[0, 6.2, -10]} intensity={lighting === "evening" ? 26 : 10} distance={36} color="#FFD28A" />
       <pointLight position={[0, 6.2, -22]} intensity={lighting === "evening" ? 26 : 10} distance={32} color="#FFD28A" />
-
-      <Environment preset="sunset" environmentIntensity={lighting === "evening" ? 0.2 : 0.35} />
 
       <primitive object={scene} onClick={handlePointerClick} />
 
@@ -197,7 +201,7 @@ function ExplorerSceneInner({
           </Html>
         ))}
 
-      <ContactShadows position={[0, -0.02, -11]} opacity={0.4} scale={64} blur={1.8} far={12} color="#160605" />
+      <ContactShadows frames={1} position={[0, -0.02, -11]} opacity={0.4} scale={64} blur={1.6} far={12} color="#160605" />
 
       <OrbitControls
         ref={controlsRef}
@@ -217,6 +221,18 @@ function ExplorerSceneInner({
 export function ExplorerCanvas(props: ExplorerSceneProps) {
   const [contextLost, setContextLost] = useState(false);
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 1024);
+    const r = requestAnimationFrame(check);
+    window.addEventListener("resize", check);
+    return () => {
+      cancelAnimationFrame(r);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
   if (contextLost) {
     return (
       <div className="flex h-full items-center justify-center bg-[#211D1A] p-8 text-center font-mono text-sm text-[#E6AB3C]">
@@ -227,14 +243,14 @@ export function ExplorerCanvas(props: ExplorerSceneProps) {
 
   return (
     <Canvas
-      shadows
-      dpr={[1, 1.75]}
-      camera={{ position: [22, 10, 29], fov: 40, near: 0.4, far: 250 }}
+      shadows={!isMobile}
+      dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+      camera={{ position: [22, 10, 29], fov: 40, near: 0.4, far: 220 }}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.05,
-        powerPreference: "high-performance",
+        powerPreference: isMobile ? "default" : "high-performance",
       }}
       onCreated={({ gl }) => {
         gl.domElement.setAttribute("role", "img");
